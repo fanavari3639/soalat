@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوالات تعاملی علوم سوم دبستان – تمام فصل‌ها</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #fdf6e3 0%, #e8f5e9 50%, #e3f2fd 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #2e3b2e;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a3c, #ffcf4d, #ffe66d);
+    border-radius: 30px;
+    padding: 30px 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(255, 154, 60, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '🌻';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.15;
+    top: -20px;
+    left: -20px;
+    transform: rotate(-15deg);
+  }
+  .header::after {
+    content: '🌻';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.15;
+    bottom: -30px;
+    right: -20px;
+    transform: rotate(15deg);
+  }
+  .header h1 {
+    font-size: 2rem;
+    color: #5d4037;
+    margin-bottom: 8px;
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+  }
+  .header p {
+    font-size: 1rem;
+    color: #6d4c41;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  .header .teacher-badge {
+    display: inline-block;
+    background: #fff;
+    border-radius: 20px;
+    padding: 6px 18px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: #e65100;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== Toolbar ===== */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-btn {
+    background: #fff;
+    border: 3px solid #c8e6c9;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: #33691e;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .filter-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  }
+  .filter-btn.active {
+    background: #66bb6a;
+    color: #fff;
+    border-color: #43a047;
+    box-shadow: 0 6px 18px rgba(102, 187, 106, 0.4);
+  }
+  .print-btn {
+    background: linear-gradient(135deg, #ff7043, #f4511e);
+    color: #fff;
+    border-color: #e64a19;
+    font-weight: 900;
+  }
+  .print-btn:hover {
+    box-shadow: 0 6px 18px rgba(244, 81, 30, 0.5);
+  }
+
+  .search-box {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 50px;
+    padding: 5px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 3px solid #bbdefb;
+  }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 10px;
+    background: transparent;
+    color: #333;
+  }
+  .search-box .icon { font-size: 1.3rem; }
+
+  /* ===== Lesson Sections ===== */
+  .lesson-section {
+    margin-bottom: 30px;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .lesson-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 20px 20px 0 0;
+    margin-bottom: 0;
+  }
+  .lesson-title .emoji { font-size: 1.6rem; }
+
+  .lesson-title.l1 { background: linear-gradient(135deg,#42a5f5,#1e88e5); }
+  .lesson-title.l2 { background: linear-gradient(135deg,#ef5350,#e53935); }
+  .lesson-title.l3 { background: linear-gradient(135deg,#66bb6a,#43a047); }
+  .lesson-title.l4 { background: linear-gradient(135deg,#ffa726,#fb8c00); }
+  .lesson-title.l5 { background: linear-gradient(135deg,#ab47bc,#8e24aa); }
+  .lesson-title.l6 { background: linear-gradient(135deg,#26c6da,#00acc1); }
+  .lesson-title.l7 { background: linear-gradient(135deg,#8d6e63,#6d4c41); }
+  .lesson-title.l8 { background: linear-gradient(135deg,#ec407a,#d81b60); }
+  .lesson-title.l9 { background: linear-gradient(135deg,#5c6bc0,#3949ab); }
+  .lesson-title.l10 { background: linear-gradient(135deg,#9ccc65,#7cb342); }
+  .lesson-title.l11 { background: linear-gradient(135deg,#ff7043,#f4511e); }
+  .lesson-title.l12 { background: linear-gradient(135deg,#78909c,#546e7a); }
+  .lesson-title.l13 { background: linear-gradient(135deg,#d4e157,#c0ca33); }
+
+  .questions-container {
+    background: #fff;
+    border-radius: 0 0 20px 20px;
+    padding: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+  }
+
+  /* ===== Question Card ===== */
+  .question-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: #fafafa;
+  }
+  .question-card:hover {
+    border-color: #a5d6a7;
+    box-shadow: 0 4px 12px rgba(102,187,106,0.15);
+  }
+  .question-card.open {
+    border-color: #66bb6a;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(102,187,106,0.2);
+  }
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .question-header:hover { background: #f1f8e9; }
+  .question-number {
+    background: linear-gradient(135deg,#66bb6a,#43a047);
+    color: #fff;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(67,160,71,0.3);
+  }
+  .question-text {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #33691e;
+    line-height: 1.7;
+    padding-top: 4px;
+  }
+  .toggle-icon {
+    font-size: 1.2rem;
+    color: #66bb6a;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+  .question-card.open .toggle-icon { transform: rotate(180deg); }
+
+  .answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    background: linear-gradient(135deg,#f1f8e9,#e8f5e9);
+    padding: 0 14px;
+  }
+  .question-card.open .answer {
+    max-height: 800px;
+    padding: 12px 14px;
+  }
+  .answer-inner {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .answer-inner .check { font-size: 1.2rem; flex-shrink: 0; }
+  .answer-inner p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .answer-inner ul {
+    margin: 6px 0 0 0;
+    padding-right: 18px;
+  }
+  .answer-inner li {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #2e7d32;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 22px;
+    margin-top: 25px;
+    background: linear-gradient(135deg,#fff3e0,#ffe0b2);
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+  }
+  .footer p {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #e65100;
+  }
+  .footer .stars {
+    font-size: 1.6rem;
+    margin-top: 6px;
+    letter-spacing: 4px;
+  }
+
+  .no-result {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.2rem;
+    color: #999;
+    display: none;
+  }
+
+  /* ===== Print Styles ===== */
+  @media print {
+    /* پنهان کردن عناصر غیرضروری */
+    .toolbar,
+    .search-box,
+    .header::before,
+    .header::after,
+    .toggle-icon,
+    .no-result,
+    .footer .stars {
+      display: none !important;
+    }
+
+    body {
+      background: #fff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: #000 !important;
+      font-size: 11pt;
+    }
+
+    .header {
+      background: #fff !important;
+      box-shadow: none !important;
+      border-bottom: 3px solid #333;
+      border-radius: 0 !important;
+      padding: 10px 0 !important;
+      margin-bottom: 15px !important;
+    }
+    .header h1 {
+      color: #000 !important;
+      font-size: 16pt !important;
+    }
+    .header p {
+      color: #444 !important;
+      font-size: 10pt !important;
+    }
+    .header .teacher-badge {
+      background: #f0f0f0 !important;
+      color: #000 !important;
+      box-shadow: none !important;
+      border: 1px solid #ccc;
+      font-size: 9pt !important;
+      margin-top: 6px !important;
+      padding: 4px 12px !important;
+    }
+
+    .lesson-section {
+      page-break-inside: avoid;
+      margin-bottom: 15px !important;
+      animation: none !important;
+    }
+
+    .lesson-title {
+      background: #f0f0f0 !important;
+      color: #000 !important;
+      font-size: 13pt !important;
+      padding: 8px 12px !important;
+      border-radius: 8px 8px 0 0 !important;
+      border: 1px solid #999;
+      border-bottom: none;
+      page-break-after: avoid;
+    }
+    .lesson-title .emoji {
+      font-size: 14pt !important;
+    }
+
+    .questions-container {
+      background: #fff !important;
+      box-shadow: none !important;
+      border: 1px solid #999;
+      border-top: none;
+      padding: 8px !important;
+      border-radius: 0 0 8px 8px !important;
+    }
+
+    .question-card {
+      border: 1px solid #ccc !important;
+      background: #fff !important;
+      box-shadow: none !important;
+      margin-bottom: 6px !important;
+      border-radius: 6px !important;
+      page-break-inside: avoid;
+    }
+    .question-card.open {
+      box-shadow: none !important;
+      border-color: #999 !important;
+    }
+
+    .question-header {
+      padding: 6px 10px !important;
+      cursor: default !important;
+      background: #fff !important;
+    }
+    .question-header:hover {
+      background: #fff !important;
+    }
+
+    .question-number {
+      background: #444 !important;
+      color: #fff !important;
+      box-shadow: none !important;
+      min-width: 24px !important;
+      height: 24px !important;
+      font-size: 9pt !important;
+    }
+
+    .question-text {
+      color: #000 !important;
+      font-size: 10.5pt !important;
+      padding-top: 2px !important;
+    }
+
+    /* همیشه پاسخ‌ها در چاپ نمایش داده شوند */
+    .answer {
+      max-height: none !important;
+      overflow: visible !important;
+      padding: 6px 10px !important;
+      background: #f9f9f9 !important;
+      border-top: 1px dashed #bbb;
+    }
+    .answer-inner .check {
+      display: none !important;
+    }
+    .answer-inner p,
+    .answer-inner li {
+      color: #222 !important;
+      font-size: 10pt !important;
+    }
+
+    .footer {
+      background: #fff !important;
+      box-shadow: none !important;
+      border-top: 2px solid #333;
+      border-radius: 0 !important;
+      margin-top: 15px !important;
+      padding: 8px 0 !important;
+    }
+    .footer p {
+      color: #000 !important;
+      font-size: 10pt !important;
+    }
+
+    /* تنظیم اندازه صفحه A4 */
+    @page {
+      size: A4;
+      margin: 12mm 10mm 12mm 10mm;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .header h1 { font-size: 1.4rem; }
+    .header p { font-size: 0.8rem; }
+    .lesson-title { font-size: 1rem; padding: 10px 14px; }
+    .question-text { font-size: 0.85rem; }
+    .filter-btn { font-size: 0.75rem; padding: 6px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🌻 سوالات تعاملی علوم سوم دبستان 🌻</h1>
+  <p>تمام فصل‌ها – با کلیک روی هر سوال، پاسخ آن را ببینید!</p>
+  <div class="teacher-badge">👩‍🏫 تهیه‌کننده: محدثه موسوی – کلاس سوم ۱ – دبستان پروین اعتصامی – ناحیه ۱ اهواز</div>
+</div>
+
+<div class="toolbar" id="toolbar">
+  <button class="filter-btn active" data-filter="all">📚 همه درس‌ها</button>
+  <button class="filter-btn" data-filter="l1">🔬 زنگ علوم</button>
+  <button class="filter-btn" data-filter="l2">🍎 خوراکی‌ها</button>
+  <button class="filter-btn" data-filter="l3">💧 آب بر روی زمین</button>
+  <button class="filter-btn" data-filter="l4">🌱 مواد اطراف ما</button>
+  <button class="filter-btn" data-filter="l5">🌊 آب و هوا</button>
+  <button class="filter-btn" data-filter="l6">🪨 خاک</button>
+  <button class="filter-btn" data-filter="l7">💡 نور و مشاهده</button>
+  <button class="filter-btn" data-filter="l8">🔊 صدا</button>
+  <button class="filter-btn" data-filter="l9">🧲 نیرو</button>
+  <button class="filter-btn" data-filter="l10">🌍 زمین و همسایه‌ها</button>
+  <button class="filter-btn" data-filter="l11">🌿 گیاهان</button>
+  <button class="filter-btn" data-filter="l12">🦋 جانوران</button>
+  <button class="filter-btn" data-filter="l13">🔋 انرژی</button>
+  <button class="filter-btn" id="expandAll">🔽 باز کردن همه</button>
+  <button class="filter-btn" id="collapseAll">🔼 بستن همه</button>
+  <button class="filter-btn print-btn" id="printBtn">🖨️ چاپ (A4)</button>
+</div>
+
+<div class="search-box">
+  <span class="icon">🔍</span>
+  <input type="text" id="searchInput" placeholder="جستجو در سوالات...">
+</div>
+
+<div id="questionsArea"></div>
+
+<div class="no-result" id="noResult">😕 سوالی با این کلمه پیدا نشد!</div>
+
+<div class="footer">
+  <p>✅ موفق باشید! یادگیری همراه با بازی و شادی 🌟</p>
+  <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+</div>
+
+<script>
+  // ===== داده‌های تمام فصل‌ها =====
+  const lessonsData = [
+    {
+      key: 'l1', emoji: '🔬', title: 'درس ۱: زنگ علوم',
+      questions: [
+        { q: 'اولین مرحله‌ی کار پژوهشگر برای حل مسائل علمی چیست؟', a: 'طرح پرسش' },
+        { q: 'سوال‌هایی که در پرسشنامه طرح می‌شوند باید چگونه باشند؟', a: 'هر پرسش باید ما را به جواب مسئله نزدیک کند. تعداد پرسش‌ها باید نه کم و نه زیاد باشد.' },
+        { q: 'پژوهشگر پس از طرح پرسش به چه کاری می‌پردازد؟', a: 'جمع‌آوری اطلاعات' },
+        { q: 'از چه منابعی برای جمع‌آوری اطلاعات استفاده می‌شود؟', a: 'پرسشنامه، مشاهده، مصاحبه، مراجعه به کتابخانه' },
+        { q: 'مشاهده را تعریف کنید.', a: 'جمع‌آوری اطلاعات درباره‌ی محیط اطراف با استفاده از حواس مختلف (بینایی، شنوایی، بویایی، چشایی و لامسه)' },
+        { q: 'پرسشنامه را تعریف کنید.', a: 'جمع‌آوری نظرات دیگران درباره‌ی یک موضوع به صورت کتبی' },
+        { q: 'مصاحبه را تعریف کنید.', a: 'جمع‌آوری اطلاعات از طریق گفت‌وگو با کارشناسان و متخصصان' },
+        { q: 'مراحل کار یک پژوهشگر را نام ببرید.', a: 'مشاهده کردن ← پرسیدن ← جمع‌آوری اطلاعات ← ساختن فرضیه ← آزمایش کردن فرضیه ← نتیجه‌گیری' },
+        { q: 'چه کسانی در مورد تغذیه‌ی مناسب اطلاعات دارند؟', a: 'پزشک، مربی بهداشت، متخصص تغذیه و بزرگ‌ترها' },
+        { q: 'شما در زنگ‌های تفریح چه غذاهای سالمی استفاده می‌کنید؟', a: 'لقمه‌های مختلف مانند نان و پنیر، انواع میوه، نخود و کشمش و...' },
+        { q: 'چرا در یک پژوهش باید اطلاعات را یادداشت کنیم؟', a: 'چون یادداشت باعث می‌شود چیزی از اطلاعات را از یاد نبریم و آن‌ها را مرتب کنیم.' },
+        { q: 'پرسش خود را از چه کسانی می‌توانیم بپرسیم؟', a: 'پزشک، مربی بهداشت و متخصص تغذیه' }
+      ]
+    },
+    {
+      key: 'l2', emoji: '🍎', title: 'درس ۲: خوراکی‌ها',
+      questions: [
+        { q: 'برای انجام دادن چه کارهایی به غذای سالم و مناسب نیاز داریم؟', a: 'برای حرکت، تنفس، صحبت، فکر کردن، نوشتن و همه‌ی کارهای روزمره' },
+        { q: 'خوردن چه چیزی موجب بیماری فشار خون می‌شود؟', a: 'نمک اضافی' },
+        { q: 'خوردن چه چیزی موجب زیاد شدن وزن و بیماری قند خون می‌شود؟', a: 'شکر و شیرینی اضافی' },
+        { q: 'طبقه‌بندی مواد غذایی را نام ببرید.', a: '۱) پروتئین‌ها ۲) ویتامین‌ها ۳) چربی‌ها ۴) نان و غلات' },
+        { q: 'برای هر گروه از مواد غذایی چند مثال بزنید.', a: '<strong>نان و غلات:</strong> ماکارونی، آرد، برنج، نان، سیب‌زمینی، ذرت<br><strong>پروتئین‌ها:</strong> گوشت قرمز، ماهی، مرغ، تخم‌مرغ، حبوبات، لبنیات<br><strong>ویتامین‌ها:</strong> انواع سبزی‌ها و میوه‌ها<br><strong>چربی‌ها:</strong> روغن، کره، دانه‌های روغنی' },
+        { q: 'نقش نان و غلات در بدن چیست؟', a: 'به بدن انرژی می‌دهند و ویتامین‌ها و مواد لازم را به بدن می‌رسانند.' },
+        { q: 'نقش ویتامین‌ها در بدن چیست؟', a: 'برای سلامتی و درست کار کردن اعضای بدن لازم هستند.' },
+        { q: 'نقش پروتئین‌ها در بدن چیست؟', a: 'باعث رشد بدن ما می‌شوند.' },
+        { q: 'نقش چربی‌ها در بدن چیست؟', a: 'انرژی بدن را تأمین می‌کنند. خوردن زیاد آن‌ها زیان دارد.' },
+        { q: 'نقش مواد نگهدارنده در برخی خوراکی‌ها چیست؟', a: 'از فاسد شدن مواد غذایی جلوگیری کرده و مدت نگهداری را طولانی می‌کنند.' },
+        { q: 'چند روش نگهداری طولانی‌مدت از مواد غذایی را نام ببرید.', a: 'اضافه کردن نمک، اضافه کردن شکر، نگهداری با سرکه' },
+        { q: 'برای سالم ماندن مواد غذایی باید چه کرد؟', a: 'آن‌ها را در شرایط مناسب (جاهای سرد و خشک) نگهداری کرد.' },
+        { q: 'هنگام خرید مواد غذایی باید به چه چیزی توجه کنیم؟', a: 'به تاریخ مصرف آن‌ها' },
+        { q: 'چهار خوراکی غیربهداشتی را نام ببرید.', a: 'پفک، چیپس، لواشک، نوشابه' },
+        { q: 'نام دو ماده غذایی که مواد نگهدارنده دارند را نام ببرید.', a: 'تن ماهی و شیر پاکتی (و کنسروها و کمپوت‌ها)' },
+        { q: 'آش رشته یکی از غذاهای ایرانی است. برای پختن این غذا از کدام گروه‌های مواد غذایی استفاده می‌شود؟', a: 'حبوبات (لوبیا، نخود، عدس)، سبزی، رشته، کشک و روغن' },
+        { q: 'در یک روز چند وعده‌ی غذایی مصرف می‌کنیم؟', a: 'سه وعده: صبحانه، ناهار، شام' },
+        { q: 'مهم‌ترین وعده‌ی غذایی کدام است؟ چرا؟', a: 'صبحانه. زیرا پس از آن به مدت طولانی غذا نمی‌خوریم و برای انجام کارهای روزانه انرژی زیادی به ما می‌دهد.' },
+        { q: 'برای محکم کردن دندان‌ها باید چه چیزی مصرف کرد؟', a: 'لبنیات' },
+        { q: 'برای شام باید از غذاهای چگونه استفاده کرد؟', a: 'کم‌حجم و سبک' },
+        { q: 'نام خوراکی‌هایی را بنویسید که خوردن آن‌ها برای سلامتی مناسب نیست.', a: 'نوشابه، لواشک غیربهداشتی، چیپس، پفک' },
+        { q: 'چه موادی به عنوان افزودنی و نگهدارنده در خوراکی‌ها استفاده می‌شود؟', a: 'نمک، شکر، سرکه، روغن، آب‌لیمو، اسانس‌های مجاز و...' }
+      ]
+    },
+    {
+      key: 'l3', emoji: '💧', title: 'درس ۳: آب بر روی زمین',
+      questions: [
+        { q: 'آب در کجاها یافت می‌شود؟', a: 'در دریاها، رودخانه‌ها، دریاچه‌ها، چشمه‌ها، چاه‌ها و همچنین در هوا به صورت بخار آب' },
+        { q: 'آب باران چگونه به وجود می‌آید؟', a: 'آب سطح زمین با گرمای خورشید تبخیر می‌شود، بخار آب به آسمان می‌رود، سرد می‌شود و به قطره‌های آب تبدیل می‌شود و باران می‌بارد. این چرخه‌ی آب است.' },
+        { q: 'چرخه‌ی آب را توضیح دهید.', a: 'تبخیر آب ← تشکیل بخار ← سرد شدن بخار ← تشکیل ابر ← بارش باران یا برف ← جمع شدن آب در زمین و تکرار چرخه' },
+        { q: 'آب در کدام حالت‌ها دیده می‌شود؟', a: 'جامد (یخ)، مایع (آب)، گاز (بخار آب)' },
+        { q: 'چرا آب برای زندگی موجودات زنده لازم است؟', a: 'همه‌ی موجودات زنده برای نوشیدن، رشد و انجام واکنش‌های بدن به آب نیاز دارند.' },
+        { q: 'چه کارهایی برای صرفه‌جویی در مصرف آب می‌توان انجام داد؟', a: 'بستن شیر آب هنگام مسواک زدن، تعمیر شیرهای آب‌چکان، استفاده‌ی درست از آب در آبیاری، دوش گرفتن کوتاه' },
+        { q: 'آب آلوده چه ضررهایی دارد؟', a: 'موجب بیماری می‌شود، گیاهان و جانوران را از بین می‌برد و محیط زیست را خراب می‌کند.' },
+        { q: 'چه عواملی باعث آلودگی آب می‌شود؟', a: 'ریختن زباله و فاضلاب در آب، مواد شیمیایی کارخانه‌ها، شوینده‌ها' },
+        { q: 'دریاها و اقیانوس‌ها چه بخشی از آب زمین را تشکیل می‌دهند؟', a: 'بیشتر آب زمین شور است و در دریاها و اقیانوس‌ها قرار دارد و برای آشامیدن مناسب نیست.' },
+        { q: 'آب شیرین چگونه به دست می‌آید؟', a: 'از باران، برف، رودخانه‌ها، چشمه‌ها و چاه‌ها' },
+        { q: 'چرا باید از آب‌های زیرزمینی درست استفاده کنیم؟', a: 'چون این آب‌ها در مدت طولانی جمع شده‌اند و اگر بیش از حد برداشت شود، تمام می‌شوند.' },
+        { q: 'چه کارهایی برای جلوگیری از آلودگی آب انجام دهیم؟', a: 'زباله را در آب نریزیم، فاضلاب را تصفیه کنیم، از مواد شوینده‌ی کم‌ضرر استفاده کنیم.' }
+      ]
+    },
+    {
+      key: 'l4', emoji: '🌱', title: 'درس ۴: مواد اطراف ما',
+      questions: [
+        { q: 'مواد اطراف ما به چند دسته تقسیم می‌شوند؟', a: 'به دو دسته‌ی طبیعی و مصنوعی' },
+        { q: 'مواد طبیعی را تعریف کنید.', a: 'موادی که در طبیعت وجود دارند و انسان آن‌ها را نساخته است، مانند سنگ، چوب، خاک، آب' },
+        { q: 'مواد مصنوعی را تعریف کنید.', a: 'موادی که انسان آن‌ها را از مواد طبیعی می‌سازد، مانند شیشه، کاغذ، پلاستیک' },
+        { q: 'چند ماده‌ی طبیعی نام ببرید.', a: 'سنگ، چوب، خاک، آب، پشم، پنبه' },
+        { q: 'چند ماده‌ی مصنوعی نام ببرید.', a: 'شیشه، کاغذ، پلاستیک، آهن، پارچه' },
+        { q: 'شیشه از چه ماده‌ای ساخته می‌شود؟', a: 'از ماسه (سیلیس) که با حرارت زیاد ذوب می‌شود.' },
+        { q: 'کاغذ از چه ماده‌ای ساخته می‌شود؟', a: 'از چوب درختان' },
+        { q: 'پلاستیک چه ویژگی‌هایی دارد؟', a: 'سبک است، آب را از خود عبور نمی‌دهد، به راحتی شکل می‌گیرد، اما در طبیعت تجزیه نمی‌شود و آلودگی ایجاد می‌کند.' },
+        { q: 'چرا نباید پلاستیک زیاد مصرف کنیم؟', a: 'چون در طبیعت تجزیه نمی‌شود و باعث آلودگی محیط زیست می‌شود.' },
+        { q: 'چه ویژگی‌هایی باعث می‌شود یک ماده برای ساخت ظرف مناسب باشد؟', a: 'سبکی، مقاومت، نشکن بودن، بی‌خطر بودن، آب‌بند بودن' },
+        { q: 'چند ماده‌ی طبیعی که در ساختمان‌سازی استفاده می‌شود نام ببرید.', a: 'سنگ، چوب، خاک رس، ماسه' },
+        { q: 'آهن از کجا به دست می‌آید؟', a: 'از سنگ آهن که در معدن وجود دارد و با ذوب کردن آن آهن به دست می‌آید.' },
+        { q: 'پارچه از چه موادی ساخته می‌شود؟', a: 'از پنبه، پشم، ابریشم (طبیعی) یا نایلون و پلی‌استر (مصنوعی)' },
+        { q: 'ویژگی مواد را چگونه تشخیص می‌دهیم؟', a: 'با مشاهده، لمس کردن، بوییدن و آزمایش کردن (سختی، نرمی، شفافیت، رنگ، جنس)' }
+      ]
+    },
+    {
+      key: 'l5', emoji: '🌊', title: 'درس ۵: آب و هوا',
+      questions: [
+        { q: 'هوا چیست؟', a: 'هوا گازی است که اطراف زمین را فرا گرفته و ما را احاطه کرده است. از گازهای مختلفی مانند اکسیژن و نیتروژن تشکیل شده است.' },
+        { q: 'چه چیزی نشان می‌دهد هوا وجود دارد؟', a: 'وزش باد، حرکت برگ‌ها، پرواز بادبادک، تنفس موجودات زنده' },
+        { q: 'آب و هوا چه تفاوتی دارند؟', a: 'آب‌وهوا وضعیت جوی یک منطقه در مدت طولانی است، اما هوا وضعیت جوی در یک زمان کوتاه (مثلاً امروز آفتابی است).' },
+        { q: 'چه عواملی آب‌وهوا را تشکیل می‌دهند؟', a: 'دما، بارش، باد، رطوبت' },
+        { q: 'چند نوع آب‌وهوا در ایران وجود دارد؟', a: 'آب‌وهوای گرم و خشک (کویری)، معتدل، سرد کوهستانی، مرطوب شمالی' },
+        { q: 'باد چگونه به وجود می‌آید؟', a: 'حرکت هوا از جایی به جای دیگر را باد می‌گویند. هوای گرم سبک می‌شود و بالا می‌رود و هوای سرد جای آن را می‌گیرد.' },
+        { q: 'چرا در مناطق کوهستانی هوا سردتر است؟', a: 'چون در ارتفاع بالا هوا رقیق‌تر است و گرمای کمتری در خود نگه می‌دارد.' },
+        { q: 'باران چگونه به وجود می‌آید؟', a: 'بخار آب به آسمان می‌رود، سرد می‌شود، به قطره‌های ریز تبدیل می‌شود، به هم می‌پیوندند و سنگین شده و به صورت باران می‌بارند.' },
+        { q: 'برف چگونه به وجود می‌آید؟', a: 'وقتی بخار آب در آسمان خیلی سرد شود، به بلورهای یخ تبدیل می‌شود و به صورت برف می‌بارد.' },
+        { q: 'چه کارهایی برای حفظ هوای پاک انجام دهیم؟', a: 'کاشت درخت، استفاده از وسایل نقلیه‌ی عمومی، کاهش مصرف سوخت، جلوگیری از سوزاندن زباله' },
+        { q: 'آلودگی هوا چه ضررهایی دارد؟', a: 'بیماری‌های تنفسی، آسیب به گیاهان، تغییرات اقلیمی' },
+        { q: 'دماسنج چه کاری انجام می‌دهد؟', a: 'دما (گرما و سردی) هوا را اندازه می‌گیرد.' }
+      ]
+    },
+    {
+      key: 'l6', emoji: '🪨', title: 'درس ۶: خاک',
+      questions: [
+        { q: 'خاک از چه چیزهایی تشکیل شده است؟', a: 'از ذرات سنگ و کانی، مواد آلی (بقایای گیاهان و جانوران)، آب و هوا' },
+        { q: 'خاک چگونه به وجود می‌آید؟', a: 'سنگ‌ها در طول زمان با تأثیر آب، باد، گرما و سرما خرد می‌شوند و به خاک تبدیل می‌شوند.' },
+        { q: 'چند نوع خاک نام ببرید.', a: 'خاک شنی، خاک رسی، خاک مخلوط (لومی)، خاک آهکی' },
+        { q: 'خاک شنی چه ویژگی‌هایی دارد؟', a: 'ذرات آن درشت است، آب را سریع از خود عبور می‌دهد و برای کشاورزی چندان مناسب نیست.' },
+        { q: 'خاک رسی چه ویژگی‌هایی دارد؟', a: 'ذرات آن ریز است، آب را در خود نگه می‌دارد و سنگین است.' },
+        { q: 'کدام خاک برای کشاورزی مناسب‌تر است؟', a: 'خاک مخلوط (لومی) که هم ذرات درشت و هم ریز دارد و آب و هوا را به خوبی در خود نگه می‌دارد.' },
+        { q: 'خاک چه نقشی در زندگی موجودات زنده دارد؟', a: 'گیاهان در خاک رشد می‌کنند، جانوران در آن زندگی می‌کنند و مواد غذایی از آن به دست می‌آید.' },
+        { q: 'چرا خاک برای گیاهان مهم است؟', a: 'گیاهان با ریشه‌های خود آب و مواد غذایی را از خاک می‌گیرند و در آن استوار می‌شوند.' },
+        { q: 'چه عواملی باعث فرسایش خاک می‌شود؟', a: 'آب‌های روان، باد، قطع درختان، شیب زمین' },
+        { q: 'چگونه می‌توان از فرسایش خاک جلوگیری کرد؟', a: 'کاشت درخت و گیاه، ایجاد پوشش گیاهی، درست کردن سد، شخم درست' },
+        { q: 'خاک چه موجودات زنده‌ای را در خود جای می‌دهد؟', a: 'کرم خاکی، مورچه، حشرات ریز، باکتری‌ها' },
+        { q: 'خاک آلوده چه ضررهایی دارد؟', a: 'موجب بیماری گیاهان و انسان می‌شود و محیط زیست را آلوده می‌کند.' }
+      ]
+    },
+    {
+      key: 'l7', emoji: '💡', title: 'درس ۷: نور و مشاهده',
+      questions: [
+        { q: 'نور چیست؟', a: 'نور شکلی از انرژی است که باعث دیدن اجسام می‌شود.' },
+        { q: 'منبع نور چیست؟', a: 'چیزی که نور تولید می‌کند، مانند خورشید، لامپ، شمع، آتش' },
+        { q: 'منابع نور به چند دسته تقسیم می‌شوند؟', a: 'طبیعی (خورشید، آتش، ستارگان) و مصنوعی (لامپ، شمع، فانوس)' },
+        { q: 'نور چگونه به چشم ما می‌رسد؟', a: 'نور از منبع نور منتشر می‌شود، به اجسام برخورد می‌کند و بازتابیده می‌شود و به چشم ما می‌رسد.' },
+        { q: 'اجسام شفاف چه ویژگی‌هایی دارند؟', a: 'نور را از خود عبور می‌دهند و می‌توان از پشت آن‌ها اجسام را دید، مانند شیشه.' },
+        { q: 'اجسام کدر چه ویژگی‌هایی دارند؟', a: 'نور را از خود عبور نمی‌دهند و نمی‌توان از پشت آن‌ها دید، مانند چوب و سنگ.' },
+        { q: 'اجسام نیمه‌شفاف چه ویژگی‌هایی دارند؟', a: 'بخشی از نور را عبور می‌دهند و اجسام از پشت آن‌ها تار دیده می‌شوند، مانند شیشه‌ی مات.' },
+        { q: 'سایه چگونه به وجود می‌آید؟', a: 'وقتی جسمی در مسیر نور قرار می‌گیرد، نور از آن عبور نمی‌کند و پشت آن سایه ایجاد می‌شود.' },
+        { q: 'آینه چه کاری انجام می‌دهد؟', a: 'نور را بازتاب می‌دهد و تصویر اجسام را نشان می‌دهد.' },
+        { q: 'چرا در تاریکی نمی‌توانیم ببینیم؟', a: 'چون نوری وجود ندارد که به اجسام برخورد کند و به چشم ما برسد.' },
+        { q: 'نور چه فایده‌هایی دارد؟', a: 'دیدن، رشد گیاهان، گرم کردن زمین، تولید انرژی' },
+        { q: 'چگونه از چشم‌های خود محافظت کنیم؟', a: 'در برابر نور شدید خورشید از عینک استفاده کنیم، به خورشید مستقیم نگاه نکنیم، فاصله‌ی مناسب با صفحه‌نمایش را رعایت کنیم.' }
+      ]
+    },
+    {
+      key: 'l8', emoji: '🔊', title: 'درس ۸: صدا',
+      questions: [
+        { q: 'صدا چگونه به وجود می‌آید؟', a: 'صدا از لرزش اجسام به وجود می‌آید.' },
+        { q: 'چند منبع صدا نام ببرید.', a: 'تار گیتار، طبل، تارهای حنجره، بلندگو، زنگ' },
+        { q: 'صدا چگونه به گوش ما می‌رسد؟', a: 'لرزش اجسام، هوا را به لرزش در می‌آورد و این لرزش به گوش ما می‌رسد.' },
+        { q: 'صدا در کدام محیط‌ها بهتر منتقل می‌شود؟', a: 'در جامدات بهتر از مایعات و در مایعات بهتر از گازها منتقل می‌شود. در خلأ منتقل نمی‌شود.' },
+        { q: 'چه چیزی باعث می‌شود صدا بلندتر یا ضعیف‌تر شود؟', a: 'شدت لرزش؛ لرزش بیشتر، صدای بلندتر' },
+        { q: 'چه چیزی باعث می‌شود صدا زیر یا بم باشد؟', a: 'سرعت لرزش (بسامد)؛ لرزش سریع‌تر، صدای زیرتر' },
+        { q: 'چرا صدای بعضی اجسام را نمی‌شنویم؟', a: 'چون لرزش آن‌ها خیلی کند یا خیلی سریع است و گوش ما نمی‌تواند آن را تشخیص دهد.' },
+        { q: 'چگونه از گوش‌های خود محافظت کنیم؟', a: 'در محیط‌های پر سر و صدا از گوشی محافظ استفاده کنیم، صدای موسیقی را زیاد نکنیم، اجسام تیز در گوش فرو نکنیم.' },
+        { q: 'آلودگی صوتی چیست؟', a: 'صدای بلند و آزاردهنده که برای سلامتی مضر است.' },
+        { q: 'چه کارهایی برای کاهش آلودگی صوتی انجام دهیم؟', a: 'استفاده از وسایل کم‌صدا، کاشت درخت، رعایت ساعت استراحت، بوق نزدن بی‌مورد' },
+        { q: 'چند وسیله که صدا تولید می‌کند نام ببرید.', a: 'رادیو، تلویزیون، تلفن، زنگ مدرسه، ماشین' },
+        { q: 'صدا چه فایده‌هایی دارد؟', a: 'صحبت کردن، شنیدن موسیقی، هشدار (زنگ خطر)، ارتباط برقرار کردن' }
+      ]
+    },
+    {
+      key: 'l9', emoji: '🧲', title: 'درس ۹: نیرو',
+      questions: [
+        { q: 'نیرو چیست؟', a: 'نیرو عاملی است که باعث حرکت، توقف، تغییر جهت یا تغییر شکل اجسام می‌شود.' },
+        { q: 'چند نوع نیرو نام ببرید.', a: 'نیروی مغناطیسی، نیروی گرانش، نیروی اصطکاک، نیروی الکتریکی، نیروی باد' },
+        { q: 'نیروی مغناطیسی چه کاری انجام می‌دهد؟', a: 'آهنربا اجسام آهنی را جذب یا دفع می‌کند.' },
+        { q: 'آهنربا چه اجسامی را جذب می‌کند؟', a: 'اجسام آهنی، فولادی، نیکل و کبالت را جذب می‌کند.' },
+        { q: 'آهنربا چه اجسامی را جذب نمی‌کند؟', a: 'چوب، پلاستیک، شیشه، کاغذ، مس، آلومینیوم' },
+        { q: 'نیروی گرانش (جاذبه) چیست؟', a: 'نیرویی که زمین اجسام را به سمت خود می‌کشد. به همین دلیل اجسام به زمین می‌افتند.' },
+        { q: 'نیروی اصطکاک چیست؟', a: 'نیرویی که هنگام حرکت یک جسم روی جسم دیگر ایجاد می‌شود و حرکت را کند می‌کند.' },
+        { q: 'چند مثال از نیروی اصطکاک بزنید.', a: 'مالیدن دست‌ها، ترمز دوچرخه، راه رفتن روی زمین' },
+        { q: 'چگونه می‌توان اصطکاک را کم کرد؟', a: 'با روغن‌کاری، صاف کردن سطح، استفاده از غلتک یا چرخ' },
+        { q: 'آهنربا چند قطب دارد؟', a: 'دو قطب: شمال (N) و جنوب (S)' },
+        { q: 'وقتی دو قطب هم‌نام آهنربا به هم نزدیک شوند چه می‌شود؟', a: 'یکدیگر را دفع می‌کنند.' },
+        { q: 'وقتی دو قطب ناهم‌نام آهنربا به هم نزدیک شوند چه می‌شود؟', a: 'یکدیگر را جذب می‌کنند.' },
+        { q: 'نیرو چه تأثیری بر اجسام دارد؟', a: 'می‌تواند جسم را به حرکت درآورد، متوقف کند، جهت حرکت را تغییر دهد یا شکل آن را تغییر دهد.' }
+      ]
+    },
+    {
+      key: 'l10', emoji: '🌍', title: 'درس ۱۰: زمین و همسایه‌ها',
+      questions: [
+        { q: 'زمین چه شکلی دارد؟', a: 'زمین تقریباً کره‌ای شکل است (کمی پهن در استوا).' },
+        { q: 'زمین چه حرکاتی دارد؟', a: 'حرکت وضعی (چرخش به دور خود) و حرکت انتقالی (چرخش به دور خورشید)' },
+        { q: 'حرکت وضعی زمین چه نتیجه‌ای دارد؟', a: 'شب و روز ایجاد می‌شود. زمین در ۲۴ ساعت یک دور به دور خود می‌چرخد.' },
+        { q: 'حرکت انتقالی زمین چه نتیجه‌ای دارد؟', a: 'سال و فصل‌ها ایجاد می‌شود. زمین در ۳۶۵ روز یک دور به دور خورشید می‌چرخد.' },
+        { q: 'همسایه‌های زمین چه هستند؟', a: 'خورشید (ستاره) و ماه (قمر زمین) و سیارات دیگر منظومه‌ی شمسی' },
+        { q: 'خورشید چیست؟', a: 'خورشید یک ستاره است که نور و گرمای زمین را تأمین می‌کند.' },
+        { q: 'ماه چیست؟', a: 'ماه قمر طبیعی زمین است که به دور زمین می‌چرخد و نور خورشید را بازتاب می‌دهد.' },
+        { q: 'ماه چه تأثیری بر زمین دارد؟', a: 'ایجاد جزر و مد دریاها، روشنایی شب، تنظیم تقویم قمری' },
+        { q: 'چند سیاره‌ی منظومه‌ی شمسی را نام ببرید.', a: 'عطارد، زهره، زمین، مریخ، مشتری، زحل، اورانوس، نپتون' },
+        { q: 'چرا روی زمین زندگی ممکن است؟', a: 'وجود آب مایع، هوا (اکسیژن)، دمای مناسب و نور خورشید' },
+        { q: 'چرا خورشید برای زمین مهم است؟', a: 'نور و گرما می‌دهد، باعث رشد گیاهان می‌شود و انرژی لازم برای زندگی را فراهم می‌کند.' },
+        { q: 'چرا ماه شکل‌های مختلفی دارد؟', a: 'چون ماه به دور زمین می‌چرخد و نور خورشید از زوایای مختلف به آن می‌تابد و ما بخش‌های روشن آن را می‌بینیم.' }
+      ]
+    },
+    {
+      key: 'l11', emoji: '🌿', title: 'درس ۱۱: گیاهان',
+      questions: [
+        { q: 'گیاهان چه بخش‌هایی دارند؟', a: 'ریشه، ساقه، برگ، گل، میوه و دانه' },
+        { q: 'ریشه چه کاری انجام می‌دهد؟', a: 'آب و مواد غذایی را از خاک جذب می‌کند و گیاه را در خاک محکم نگه می‌دارد.' },
+        { q: 'ساقه چه کاری انجام می‌دهد؟', a: 'آب و مواد غذایی را از ریشه به برگ‌ها می‌رساند و گیاه را استوار نگه می‌دارد.' },
+        { q: 'برگ چه کاری انجام می‌دهد؟', a: 'با استفاده از نور خورشید، آب و دی‌اکسید کربن، غذا می‌سازد (فتوسنتز) و اکسیژن تولید می‌کند.' },
+        { q: 'فتوسنتز چیست؟', a: 'فرایندی که گیاهان با استفاده از نور خورشید، آب و دی‌اکسید کربن، غذا می‌سازند و اکسیژن آزاد می‌کنند.' },
+        { q: 'گل چه نقشی دارد؟', a: 'گل اندام تولید مثل گیاه است و دانه تولید می‌کند.' },
+        { q: 'دانه چگونه به وجود می‌آید؟', a: 'از گل پس از گرده‌افشانی و لقاح، دانه و میوه به وجود می‌آید.' },
+        { q: 'شرایط لازم برای رشد گیاه چیست؟', a: 'آب، نور، هوا، خاک مناسب و دمای مناسب' },
+        { q: 'گیاهان به چند دسته تقسیم می‌شوند؟', a: 'گیاهان گل‌دار و گیاهان بی‌گل' },
+        { q: 'چند گیاه گل‌دار نام ببرید.', a: 'گل سرخ، آفتابگردان، لاله، نرگس، سیب' },
+        { q: 'چند گیاه بی‌گل نام ببرید.', a: 'سرخس، خزه، قارچ (قارچ گیاه نیست اما در این دسته بررسی می‌شود)' },
+        { q: 'گیاهان چگونه به محیط زیست کمک می‌کنند؟', a: 'اکسیژن تولید می‌کنند، هوا را پاک می‌کنند، خاک را حفظ می‌کنند، غذا و سرپناه فراهم می‌کنند.' },
+        { q: 'چگونه از گیاهان محافظت کنیم؟', a: 'درختان را قطع نکنیم، گل‌ها را نچینیم، زباله در طبیعت نریزیم، درخت بکاریم.' }
+      ]
+    },
+    {
+      key: 'l12', emoji: '🦋', title: 'درس ۱۲: جانوران',
+      questions: [
+        { q: 'جانوران به چند دسته تقسیم می‌شوند؟', a: 'مهره‌داران و بی‌مهرگان' },
+        { q: 'مهره‌داران چه ویژگی‌هایی دارند؟', a: 'دارای ستون مهره (استخوان‌بندی داخلی) هستند.' },
+        { q: 'چند گروه از مهره‌داران را نام ببرید.', a: 'ماهی‌ها، دوزیستان، خزندگان، پرندگان، پستانداران' },
+        { q: 'بی‌مهرگان چه ویژگی‌هایی دارند؟', a: 'ستون مهره ندارند و استخوان‌بندی داخلی ندارند.' },
+        { q: 'چند جانور بی‌مهره نام ببرید.', a: 'کرم خاکی، حلزون، مورچه، زنبور، پروانه، عنکبوت' },
+        { q: 'ماهی‌ها چگونه تنفس می‌کنند؟', a: 'با آبشش، اکسیژن موجود در آب را جذب می‌کنند.' },
+        { q: 'پرندگان چه ویژگی‌هایی دارند؟', a: 'دارای پر، بال، منقار، تخم‌گذار و خون‌گرم هستند.' },
+        { q: 'پستانداران چه ویژگی‌هایی دارند؟', a: 'دارای مو یا خز، بچه‌زا، شیرده و خون‌گرم هستند.' },
+        { q: 'دوزیستان چه ویژگی‌هایی دارند؟', a: 'در آب و خشکی زندگی می‌کنند، پوست مرطوب دارند و در آب تخم‌گذاری می‌کنند.' },
+        { q: 'خزندگان چه ویژگی‌هایی دارند؟', a: 'پوست خشک و پولک‌دار دارند، روی خشکی تخم‌گذاری می‌کنند.' },
+        { q: 'جانوران چه نیازهایی دارند؟', a: 'غذا، آب، هوا، سرپناه و فضای زندگی' },
+        { q: 'جانوران چگونه به گیاهان و انسان کمک می‌کنند؟', a: 'گرده‌افشانی، پراکندگی دانه، تولید غذا (عسل، شیر)، کنترل آفات' },
+        { q: 'چگونه از جانوران محافظت کنیم؟', a: 'محیط زیست آن‌ها را حفظ کنیم، شکار نکنیم، زباله در طبیعت نریزیم.' }
+      ]
+    },
+    {
+      key: 'l13', emoji: '🔋', title: 'درس ۱۳: انرژی',
+      questions: [
+        { q: 'انرژی چیست؟', a: 'توانایی انجام کار را انرژی می‌گویند.' },
+        { q: 'چند شکل انرژی نام ببرید.', a: 'انرژی حرکتی، انرژی نورانی، انرژی گرمایی، انرژی صوتی، انرژی الکتریکی، انرژی شیمیایی، انرژی پتانسیل' },
+        { q: 'انرژی حرکتی چیست؟', a: 'انرژی جسم در حال حرکت، مانند باد، آب جاری، اتومبیل در حال حرکت' },
+        { q: 'انرژی نورانی چیست؟', a: 'انرژی که از خورشید، لامپ و منابع نور به ما می‌رسد.' },
+        { q: 'انرژی گرمایی چیست؟', a: 'انرژی مربوط به گرما، مانند گرمای خورشید، بخاری، شمع' },
+        { q: 'انرژی صوتی چیست؟', a: 'انرژی حاصل از لرزش اجسام که به صورت صدا شنیده می‌شود.' },
+        { q: 'انرژی الکتریکی چیست؟', a: 'انرژی برق که در وسایل برقی استفاده می‌شود.' },
+        { q: 'انرژی شیمیایی چیست؟', a: 'انرژی ذخیره شده در مواد غذایی، سوخت و باتری' },
+        { q: 'انرژی می‌تواند تبدیل شود؟ مثال بزنید.', a: 'بله، مثلاً در لامپ انرژی الکتریکی به نور و گرما تبدیل می‌شود، در اتومبیل انرژی شیمیایی سوخت به انرژی حرکتی تبدیل می‌شود.' },
+        { q: 'چرا صرفه‌جویی در انرژی مهم است؟', a: 'چون منابع انرژی محدود هستند و مصرف زیاد به محیط زیست آسیب می‌زند.' },
+        { q: 'چند راه صرفه‌جویی در انرژی نام ببرید.', a: 'خاموش کردن لامپ‌های اضافی، استفاده از لامپ کم‌مصرف، بستن در و پنجره، استفاده از وسایل نقلیه‌ی عمومی' },
+        { q: 'انرژی‌های تجدیدپذیر چیست؟', a: 'انرژی‌هایی که تمام نمی‌شوند، مانند انرژی خورشیدی، بادی، آبی' },
+        { q: 'انرژی‌های تجدیدناپذیر چیست؟', a: 'انرژی‌هایی که با مصرف تمام می‌شوند، مانند نفت، گاز، زغال‌سنگ' },
+        { q: 'چرا استفاده از انرژی‌های تجدیدپذیر بهتر است؟', a: 'چون پایان‌ناپذیرند و به محیط زیست کمتر آسیب می‌زنند.' }
+      ]
+    }
+  ];
+
+  // ===== رندر سوالات =====
+  function renderAll() {
+    const area = document.getElementById('questionsArea');
+    area.innerHTML = '';
+
+    lessonsData.forEach((lesson) => {
+      const section = document.createElement('div');
+      section.className = 'lesson-section';
+      section.dataset.lesson = lesson.key;
+
+      const title = document.createElement('div');
+      title.className = 'lesson-title ' + lesson.key;
+      title.innerHTML = `<span class="emoji">${lesson.emoji}</span> ${lesson.title}`;
+      section.appendChild(title);
+
+      const container = document.createElement('div');
+      container.className = 'questions-container';
+
+      lesson.questions.forEach((item, qi) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.dataset.lesson = lesson.key;
+        card.dataset.searchText = (item.q + ' ' + item.a).toLowerCase().replace(/<[^>]+>/g, '');
+
+        card.innerHTML = `
+          <div class="question-header">
+            <div class="question-number">${qi + 1}</div>
+            <div class="question-text">${item.q}</div>
+            <div class="toggle-icon">▼</div>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <span class="check">✅</span>
+              <p>${item.a}</p>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.question-header').addEventListener('click', () => {
+          card.classList.toggle('open');
+        });
+
+        container.appendChild(card);
+      });
+
+      section.appendChild(container);
+      area.appendChild(section);
+    });
+  }
+
+  renderAll();
+
+  // ===== فیلتر =====
+  const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      document.querySelectorAll('.lesson-section').forEach(sec => {
+        sec.style.display = (filter === 'all' || sec.dataset.lesson === filter) ? 'block' : 'none';
+      });
+      applySearch();
+    });
+  });
+
+  // ===== جستجو =====
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', applySearch);
+
+  function applySearch() {
+    const term = searchInput.value.trim().toLowerCase();
+    let anyVisible = false;
+    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+
+    document.querySelectorAll('.lesson-section').forEach(sec => {
+      const cards = sec.querySelectorAll('.question-card');
+      let sectionHasVisible = false;
+
+      cards.forEach(card => {
+        const text = card.dataset.searchText;
+        if (term === '' || text.includes(term)) {
+          card.style.display = 'block';
+          sectionHasVisible = true;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (activeFilter === 'all' || sec.dataset.lesson === activeFilter) {
+        sec.style.display = sectionHasVisible ? 'block' : 'none';
+      } else {
+        sec.style.display = 'none';
+      }
+
+      if (sectionHasVisible) anyVisible = true;
+    });
+
+    document.getElementById('noResult').style.display = anyVisible ? 'none' : 'block';
+  }
+
+  // ===== باز/بستن همه =====
+  document.getElementById('expandAll').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.add('open'));
+  });
+  document.getElementById('collapseAll').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.remove('open'));
+  });
+
+  // ===== چاپ =====
+  document.getElementById('printBtn').addEventListener('click', () => {
+    // برای چاپ، همه‌ی کارت‌ها را باز می‌کنیم
+    document.querySelectorAll('.question-card').forEach(c => c.classList.add('open'));
+    // کمی صبر می‌کنیم تا انیمیشن باز شدن تمام شود و سپس چاپ می‌کنیم
+    setTimeout(() => {
+      window.print();
+    }, 400);
+  });
+
+  // ===== باز کردن اولین سوال هر درس =====
+  document.querySelectorAll('.lesson-section').forEach(sec => {
+    const first = sec.querySelector('.question-card');
+    if (first) first.classList.add('open');
+  });
+
+</script>
+
+</body>
+</html>

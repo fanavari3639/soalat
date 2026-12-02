@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوالات تعاملی مطالعات اجتماعی سوم دبستان</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 50%, #e0f2f1 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #2e3b2e;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    text-align: center;
+    background: linear-gradient(135deg, #66bb6a, #43a047, #2e7d32);
+    border-radius: 30px;
+    padding: 30px 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(67, 160, 71, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '🌍';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.15;
+    top: -20px;
+    left: -20px;
+    transform: rotate(-15deg);
+  }
+  .header::after {
+    content: '🏘️';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.15;
+    bottom: -30px;
+    right: -20px;
+    transform: rotate(15deg);
+  }
+  .header h1 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 8px;
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .header p {
+    font-size: 1rem;
+    color: #e8f5e9;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  .header .teacher-badge {
+    display: inline-block;
+    background: #fff;
+    border-radius: 20px;
+    padding: 6px 18px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: #2e7d32;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== Toolbar ===== */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-btn {
+    background: #fff;
+    border: 3px solid #c8e6c9;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: #1b5e20;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .filter-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  }
+  .filter-btn.active {
+    background: #66bb6a;
+    color: #fff;
+    border-color: #43a047;
+    box-shadow: 0 6px 18px rgba(102, 187, 106, 0.4);
+  }
+  .print-btn {
+    background: linear-gradient(135deg, #ff7043, #f4511e);
+    color: #fff;
+    border-color: #e64a19;
+    font-weight: 900;
+  }
+  .print-btn:hover {
+    box-shadow: 0 6px 18px rgba(244, 81, 30, 0.5);
+  }
+
+  .search-box {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 50px;
+    padding: 5px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 3px solid #c8e6c9;
+  }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 10px;
+    background: transparent;
+    color: #333;
+  }
+  .search-box .icon { font-size: 1.3rem; }
+
+  /* ===== Lesson Sections ===== */
+  .lesson-section {
+    margin-bottom: 30px;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .lesson-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 20px 20px 0 0;
+    margin-bottom: 0;
+  }
+  .lesson-title .emoji { font-size: 1.5rem; }
+
+  .lesson-title.f1 { background: linear-gradient(135deg,#42a5f5,#1e88e5); }
+  .lesson-title.f2 { background: linear-gradient(135deg,#ef5350,#e53935); }
+  .lesson-title.f3 { background: linear-gradient(135deg,#ffa726,#fb8c00); }
+  .lesson-title.f4 { background: linear-gradient(135deg,#ab47bc,#8e24aa); }
+  .lesson-title.f5 { background: linear-gradient(135deg,#26c6da,#00acc1); }
+  .lesson-title.f6 { background: linear-gradient(135deg,#8d6e63,#6d4c41); }
+  .lesson-title.f7 { background: linear-gradient(135deg,#ec407a,#d81b60); }
+
+  .questions-container {
+    background: #fff;
+    border-radius: 0 0 20px 20px;
+    padding: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+  }
+
+  /* ===== Question Card ===== */
+  .question-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: #fafafa;
+  }
+  .question-card:hover {
+    border-color: #a5d6a7;
+    box-shadow: 0 4px 12px rgba(102,187,106,0.15);
+  }
+  .question-card.open {
+    border-color: #66bb6a;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(102,187,106,0.2);
+  }
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .question-header:hover { background: #f1f8e9; }
+  .question-number {
+    background: linear-gradient(135deg,#66bb6a,#43a047);
+    color: #fff;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(67,160,71,0.3);
+  }
+  .question-text {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1b5e20;
+    line-height: 1.8;
+    padding-top: 4px;
+  }
+  .toggle-icon {
+    font-size: 1.2rem;
+    color: #66bb6a;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+  .question-card.open .toggle-icon { transform: rotate(180deg); }
+
+  .answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    background: linear-gradient(135deg,#f1f8e9,#e8f5e9);
+    padding: 0 14px;
+  }
+  .question-card.open .answer {
+    max-height: 800px;
+    padding: 12px 14px;
+  }
+  .answer-inner {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .answer-inner .check { font-size: 1.2rem; flex-shrink: 0; }
+  .answer-inner p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .answer-inner ul {
+    margin: 6px 0 0 0;
+    padding-right: 18px;
+  }
+  .answer-inner li {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #2e7d32;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 22px;
+    margin-top: 25px;
+    background: linear-gradient(135deg,#e8f5e9,#c8e6c9);
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+  }
+  .footer p {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #1b5e20;
+  }
+  .footer .stars {
+    font-size: 1.6rem;
+    margin-top: 6px;
+    letter-spacing: 4px;
+  }
+
+  .no-result {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.2rem;
+    color: #999;
+    display: none;
+  }
+
+  /* ===== Print Styles ===== */
+  @media print {
+    .toolbar,
+    .search-box,
+    .header::before,
+    .header::after,
+    .toggle-icon,
+    .no-result,
+    .footer .stars {
+      display: none !important;
+    }
+
+    body {
+      background: #fff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: #000 !important;
+      font-size: 11pt;
+    }
+
+    .header {
+      background: #fff !important;
+      box-shadow: none !important;
+      border-bottom: 3px solid #333;
+      border-radius: 0 !important;
+      padding: 10px 0 !important;
+      margin-bottom: 15px !important;
+    }
+    .header h1 {
+      color: #000 !important;
+      font-size: 16pt !important;
+      text-shadow: none !important;
+    }
+    .header p {
+      color: #444 !important;
+      font-size: 10pt !important;
+    }
+    .header .teacher-badge {
+      background: #f0f0f0 !important;
+      color: #000 !important;
+      box-shadow: none !important;
+      border: 1px solid #ccc;
+      font-size: 9pt !important;
+      margin-top: 6px !important;
+      padding: 4px 12px !important;
+    }
+
+    .lesson-section {
+      page-break-inside: avoid;
+      margin-bottom: 15px !important;
+      animation: none !important;
+    }
+
+    .lesson-title {
+      background: #f0f0f0 !important;
+      color: #000 !important;
+      font-size: 13pt !important;
+      padding: 8px 12px !important;
+      border-radius: 8px 8px 0 0 !important;
+      border: 1px solid #999;
+      border-bottom: none;
+      page-break-after: avoid;
+    }
+    .lesson-title .emoji { font-size: 14pt !important; }
+
+    .questions-container {
+      background: #fff !important;
+      box-shadow: none !important;
+      border: 1px solid #999;
+      border-top: none;
+      padding: 8px !important;
+      border-radius: 0 0 8px 8px !important;
+    }
+
+    .question-card {
+      border: 1px solid #ccc !important;
+      background: #fff !important;
+      box-shadow: none !important;
+      margin-bottom: 6px !important;
+      border-radius: 6px !important;
+      page-break-inside: avoid;
+    }
+    .question-card.open {
+      box-shadow: none !important;
+      border-color: #999 !important;
+    }
+
+    .question-header {
+      padding: 6px 10px !important;
+      cursor: default !important;
+      background: #fff !important;
+    }
+    .question-header:hover { background: #fff !important; }
+
+    .question-number {
+      background: #444 !important;
+      color: #fff !important;
+      box-shadow: none !important;
+      min-width: 24px !important;
+      height: 24px !important;
+      font-size: 9pt !important;
+    }
+
+    .question-text {
+      color: #000 !important;
+      font-size: 10.5pt !important;
+      padding-top: 2px !important;
+    }
+
+    .answer {
+      max-height: none !important;
+      overflow: visible !important;
+      padding: 6px 10px !important;
+      background: #f9f9f9 !important;
+      border-top: 1px dashed #bbb;
+    }
+    .answer-inner .check { display: none !important; }
+    .answer-inner p,
+    .answer-inner li {
+      color: #222 !important;
+      font-size: 10pt !important;
+    }
+
+    .footer {
+      background: #fff !important;
+      box-shadow: none !important;
+      border-top: 2px solid #333;
+      border-radius: 0 !important;
+      margin-top: 15px !important;
+      padding: 8px 0 !important;
+    }
+    .footer p { color: #000 !important; font-size: 10pt !important; }
+
+    @page {
+      size: A4;
+      margin: 12mm 10mm 12mm 10mm;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .header h1 { font-size: 1.4rem; }
+    .header p { font-size: 0.8rem; }
+    .lesson-title { font-size: 0.95rem; padding: 10px 14px; }
+    .question-text { font-size: 0.85rem; }
+    .filter-btn { font-size: 0.72rem; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🌍 سوالات تعاملی مطالعات اجتماعی سوم دبستان 🏘️</h1>
+  <p>تمام فصل‌ها – با کلیک روی هر سوال، پاسخ آن را ببینید!</p>
+  <div class="teacher-badge">👩‍🏫 تهیه‌کننده: محدثه موسوی – کلاس سوم ۱ – دبستان پروین اعتصامی – ناحیه ۱ اهواز</div>
+</div>
+
+<div class="toolbar" id="toolbar">
+  <button class="filter-btn active" data-filter="all">📚 همه فصل‌ها</button>
+  <button class="filter-btn" data-filter="f1">👶 فصل ۱: من بزرگ‌تر می‌شوم</button>
+  <button class="filter-btn" data-filter="f2">👨‍👩‍👧 فصل ۲: خانواده</button>
+  <button class="filter-btn" data-filter="f3">🤝 فصل ۳: همکاری در خانواده</button>
+  <button class="filter-btn" data-filter="f4">🛒 فصل ۴: نیازهای خانواده</button>
+  <button class="filter-btn" data-filter="f5">🏠 فصل ۵: خانه‌ی ما</button>
+  <button class="filter-btn" data-filter="f6">🏫 فصل ۶: مدرسه‌ی ما</button>
+  <button class="filter-btn" data-filter="f7">🚦 فصل ۷: از خانه تا مدرسه</button>
+  <button class="filter-btn" id="expandAll">🔽 باز کردن همه</button>
+  <button class="filter-btn" id="collapseAll">🔼 بستن همه</button>
+  <button class="filter-btn print-btn" id="printBtn">🖨️ چاپ (A4)</button>
+</div>
+
+<div class="search-box">
+  <span class="icon">🔍</span>
+  <input type="text" id="searchInput" placeholder="جستجو در سوالات...">
+</div>
+
+<div id="questionsArea"></div>
+
+<div class="no-result" id="noResult">😕 سوالی با این کلمه پیدا نشد!</div>
+
+<div class="footer">
+  <p>✅ موفق باشید! یادگیری همراه با بازی و شادی 🌟</p>
+  <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+</div>
+
+<script>
+  // ===== داده‌های تمام فصل‌های مطالعات اجتماعی =====
+  const lessonsData = [
+    {
+      key: 'f1', emoji: '👶', title: 'فصل ۱: من بزرگ‌تر می‌شوم (درس ۱ تا ۳)',
+      questions: [
+        { q: 'درس ۱ «من به دنیا آمدم» درباره‌ی چیست؟', a: 'درباره‌ی تولد نوزاد و نشانه‌های شناسایی او (کف پا، نوار دست) و شادی خانواده' },
+        { q: 'در بیمارستان برای شناسایی نوزاد چه کارهایی انجام می‌دهند؟', a: 'اثر کف پای نوزاد را روی کاغذ می‌گیرند و نواری با اطلاعات (قد، وزن، نام مادر، جنسیت) به دست او می‌بندند.' },
+        { q: 'روی نوار دست نوزاد چه اطلاعاتی نوشته شده بود؟', a: 'قد: ۵۱ سانتی‌متر، نام مادر: فاطمه، نام خانوادگی: کاظمی، جنسیت: پسر، وزن: ۳ کیلوگرم' },
+        { q: 'درس ۲ «من بزرگ‌تر شده‌ام» چه چیزی را نشان می‌دهد؟', a: 'تغییرات جسمی و توانایی‌های کودک از نوزادی تا بزرگ‌تر شدن (نشستن، راه رفتن، دوچرخه‌سواری)' },
+        { q: 'از تولد تا الان چه تغییراتی کرده‌ایم؟', a: 'قد و وزن افزایش یافته، توانایی‌های جدیدی مانند راه رفتن، حرف زدن، دوچرخه‌سواری و نقاشی کشیدن پیدا کرده‌ایم.' },
+        { q: 'درس ۳ «آیا ما مثل هم هستیم؟» چه پیامی دارد؟', a: 'همه‌ی انسان‌ها شبیه هم هستند اما تفاوت‌هایی نیز دارند و این تفاوت‌ها طبیعی است.' },
+        { q: 'چرا انسان‌ها با هم متفاوت هستند؟', a: 'به دلیل تفاوت در ظاهر، رنگ پوست، قد، وزن، توانایی‌ها، علاقه‌ها و ویژگی‌های فردی' },
+        { q: 'آیا تفاوت‌ها باعث برتری کسی بر دیگری می‌شود؟', a: 'خیر، همه‌ی انسان‌ها برابرند و تفاوت‌ها نباید باعث تبعیض شود.' },
+        { q: 'چه شباهت‌هایی بین همه‌ی انسان‌ها وجود دارد؟', a: 'همه به دنیا می‌آیند، رشد می‌کنند، غذا می‌خورند، احساسات دارند و نیاز به محبت دارند.' },
+        { q: 'در برابر تفاوت‌های دیگران چگونه رفتار کنیم؟', a: 'با احترام و پذیرش، بدون تمسخر و تحقیر' }
+      ]
+    },
+    {
+      key: 'f2', emoji: '👨‍👩‍👧', title: 'فصل ۲: خانواده (درس ۴ تا ۷)',
+      questions: [
+        { q: 'درس ۴ «اعضای خانواده» درباره‌ی چیست؟', a: 'معرفی اعضای خانواده (پدر، مادر، خواهر، برادر، پدربزرگ، مادربزرگ) و نقش آن‌ها' },
+        { q: 'اعضای اصلی خانواده چه کسانی هستند؟', a: 'پدر، مادر و فرزندان' },
+        { q: 'نقش پدر و مادر در خانواده چیست؟', a: 'تأمین نیازهای خانواده، مراقبت از فرزندان، آموزش و تربیت آن‌ها' },
+        { q: 'درس ۵ «خانواده‌ام را دوست دارم» چه پیامی دارد؟', a: 'محبت و علاقه به اعضای خانواده و اهمیت ابراز آن' },
+        { q: 'چگونه می‌توانیم محبت خود را به خانواده نشان دهیم؟', a: 'با احترام گذاشتن، کمک کردن، گوش دادن، گفتن کلمات محبت‌آمیز و در آغوش گرفتن' },
+        { q: 'درس ۶ «تغییر در خانواده» درباره‌ی چیست؟', a: 'تغییراتی که در خانواده رخ می‌دهد مانند تولد نوزاد، بزرگ شدن فرزندان، تغییر شغل یا اسباب‌کشی' },
+        { q: 'چه تغییراتی در خانواده ممکن است رخ دهد؟', a: 'تولد فرزند جدید، رفتن به مدرسه، تغییر خانه، ازدواج، فوت یکی از اعضا' },
+        { q: 'درس ۷ «از بزرگ‌ترها قدردانی کنیم» چه آموزشی می‌دهد؟', a: 'احترام و قدردانی از پدربزرگ‌ها، مادربزرگ‌ها و بزرگ‌ترهای خانواده' },
+        { q: 'چرا باید از بزرگ‌ترها قدردانی کنیم؟', a: 'چون آن‌ها تجربه دارند، ما را دوست دارند و در تربیت و رشد ما نقش مهمی دارند.' },
+        { q: 'چگونه از بزرگ‌ترها قدردانی کنیم؟', a: 'با احترام، کمک کردن، گوش دادن به صحبت‌هایشان و عیادت کردن آن‌ها' }
+      ]
+    },
+    {
+      key: 'f3', emoji: '🤝', title: 'فصل ۳: همکاری در خانواده (درس ۸ و ۹)',
+      questions: [
+        { q: 'درس ۸ «چرا با هم همکاری می‌کنیم؟» درباره‌ی چیست؟', a: 'اهمیت همکاری و کمک کردن اعضای خانواده به یکدیگر' },
+        { q: 'همکاری در خانواده چه فایده‌هایی دارد؟', a: 'کارها سریع‌تر انجام می‌شوند، محبت افزایش می‌یابد، خستگی کم می‌شود و همه احساس مفید بودن می‌کنند.' },
+        { q: 'چند نمونه از همکاری در خانواده را نام ببرید.', a: 'چیدن سفره، شستن ظرف‌ها، جمع کردن خانه، کمک به مادر در آشپزی، کمک به پدر در کارها' },
+        { q: 'درس ۹ «مقررات خانه‌ی ما» چه چیزی را آموزش می‌دهد؟', a: 'اهمیت وجود مقررات در خانه و رعایت آن‌ها توسط همه‌ی اعضای خانواده' },
+        { q: 'مقررات خانه چه فایده‌ای دارند؟', a: 'باعث نظم، آرامش، احترام متقابل و جلوگیری از دعوا و بی‌نظمی می‌شوند.' },
+        { q: 'چند مقرره‌ی خانه را نام ببرید.', a: 'ساعت خواب مشخص، جمع کردن اسباب‌بازی‌ها، احترام به دیگران، تماشای محدود تلویزیون، کمک در کارهای خانه' },
+        { q: 'چه کسی باید مقررات خانه را تعیین کند؟', a: 'همه‌ی اعضای خانواده با همفکری و مشورت، با نظر بزرگ‌ترها' },
+        { q: 'همه‌ی اعضای خانواده موظف به رعایت مقررات هستند؟', a: 'بله، همه از کوچک تا بزرگ باید مقررات را رعایت کنند.' },
+        { q: 'اگر کسی مقررات را رعایت نکند چه اتفاقی می‌افتد؟', a: 'بی‌نظمی، ناراحتی دیگران و ایجاد اختلاف در خانواده' },
+        { q: 'همکاری و رعایت مقررات چه تأثیری در خانواده دارد؟', a: 'خانواده‌ای شاد، منظم و با محبت می‌سازد.' }
+      ]
+    },
+    {
+      key: 'f4', emoji: '🛒', title: 'فصل ۴: نیازهای خانواده (درس ۱۰ تا ۱۳)',
+      questions: [
+        { q: 'درس ۱۰ «نیازهای خانواده چگونه تأمین می‌شود؟» درباره‌ی چیست؟', a: 'نیازهای مختلف خانواده (غذا، پوشاک، مسکن، بهداشت) و راه‌های تأمین آن‌ها' },
+        { q: 'نیازهای اصلی خانواده کدام‌اند؟', a: 'غذا، پوشاک، مسکن، بهداشت و درمان، آموزش، امنیت' },
+        { q: 'نیازهای خانواده چگونه تأمین می‌شود؟', a: 'با کار کردن پدر و مادر، درآمد، تولید و خرید مایحتاج' },
+        { q: 'درس ۱۱ «منابع» درباره‌ی چیست؟', a: 'منابع طبیعی و انسانی که برای تأمین نیازها استفاده می‌شوند' },
+        { q: 'منابع طبیعی چیست؟', a: 'چیزهایی که در طبیعت وجود دارند مانند آب، خاک، جنگل، نفت، گاز، معادن' },
+        { q: 'منابع انسانی چیست؟', a: 'توانایی و نیروی کار انسان‌ها' },
+        { q: 'چرا باید از منابع درست استفاده کنیم؟', a: 'چون منابع محدود هستند و با مصرف بی‌رویه تمام می‌شوند.' },
+        { q: 'درس ۱۲ «درست مصرف کنیم» چه آموزشی می‌دهد؟', a: 'صرفه‌جویی، عدم اسراف و استفاده‌ی درست از منابع' },
+        { q: 'اسراف یعنی چه؟', a: 'مصرف بیش از حد و بی‌مورد چیزی' },
+        { q: 'چند راه صرفه‌جویی نام ببرید.', a: 'بستن شیر آب، خاموش کردن لامپ اضافی، استفاده‌ی کامل از غذا، تعمیر وسایل به جای دور انداختن' },
+        { q: 'درس ۱۳ «بازیافت» چه چیزی را آموزش می‌دهد؟', a: 'استفاده‌ی دوباره از مواد دور ریختنی مانند کاغذ، پلاستیک، شیشه، فلز' },
+        { q: 'بازیافت چیست؟', a: 'فرایند تبدیل مواد دور ریختنی به مواد و وسایل قابل استفاده‌ی جدید' },
+        { q: 'چه چیزهایی را می‌توان بازیافت کرد؟', a: 'کاغذ، پلاستیک، شیشه، فلزات، لاستیک' },
+        { q: 'بازیافت چه فایده‌هایی دارد؟', a: 'کاهش زباله، حفظ منابع طبیعی، کاهش آلودگی، صرفه‌جویی در انرژی' },
+        { q: 'چگونه می‌توانیم در خانه بازیافت کنیم؟', a: 'زباله‌ها را تفکیک کنیم، کاغذهای باطله را جدا کنیم، از وسایل دور ریختنی وسایل جدید بسازیم.' }
+      ]
+    },
+    {
+      key: 'f5', emoji: '🏠', title: 'فصل ۵: خانه‌ی ما (درس ۱۴ تا ۱۷)',
+      questions: [
+        { q: 'درس ۱۴ «خانه‌ام را دوست دارم» درباره‌ی چیست؟', a: 'علاقه به خانه و اهمیت آن به عنوان محل زندگی و آرامش' },
+        { q: 'خانه چه نقشی در زندگی ما دارد؟', a: 'محل زندگی، استراحت، آرامش، امنیت و کنار خانواده بودن' },
+        { q: 'درس ۱۵ «خانه‌ها با هم تفاوت دارند» چه چیزی را نشان می‌دهد؟', a: 'تنوع خانه‌ها از نظر اندازه، شکل، مصالح و موقعیت' },
+        { q: 'خانه‌ها از چه نظر با هم تفاوت دارند؟', a: 'اندازه، تعداد اتاق‌ها، مصالح (آجر، چوب، سنگ)، شکل ظاهری، موقعیت مکانی (شهر، روستا)' },
+        { q: 'درس ۱۶ «خانه‌ی شما چه شکلی است؟» درباره‌ی چیست؟', a: 'توصیف خانه و بخش‌های مختلف آن' },
+        { q: 'خانه‌ی شما چه بخش‌هایی دارد؟', a: 'اتاق خواب، اتاق نشیمن، آشپزخانه، حمام، سرویس بهداشتی، حیاط' },
+        { q: 'درس ۱۷ «از خانه محافظت کنیم» چه آموزشی می‌دهد؟', a: 'مراقبت از خانه، تمیزی و نگهداری صحیح آن' },
+        { q: 'چگونه از خانه‌ی خود محافظت کنیم؟', a: 'تمیز نگه داشتن، تعمیر خرابی‌ها، بستن در و پنجره، رعایت نکات ایمنی' },
+        { q: 'چرا باید خانه را تمیز نگه داریم؟', a: 'برای سلامتی، آرامش و جلوگیری از بیماری' },
+        { q: 'چه کارهایی برای ایمنی خانه انجام دهیم؟', a: 'بستن شیر گاز، در دسترس نبودن مواد خطرناک، داشتن کپسول آتش‌نشانی، بستن درها هنگام خروج' }
+      ]
+    },
+    {
+      key: 'f6', emoji: '🏫', title: 'فصل ۶: مدرسه‌ی ما (درس ۱۸ و ۱۹)',
+      questions: [
+        { q: 'درس ۱۸ «مدرسه‌ی دوست‌داشتنی ما» درباره‌ی چیست؟', a: 'علاقه به مدرسه و اهمیت آن به عنوان خانه‌ی دوم' },
+        { q: 'چرا مدرسه را خانه‌ی دوم می‌نامند؟', a: 'چون زمان زیادی را در آن می‌گذرانیم، یاد می‌گیریم، دوست پیدا می‌کنیم و مربیان مانند والدین از ما مراقبت می‌کنند.' },
+        { q: 'چه کسانی در مدرسه برای ما تلاش می‌کنند؟', a: 'مدیر، معلم، ناظم، مربی بهداشت، خدمتگزار مدرسه' },
+        { q: 'درس ۱۹ «مکان‌های مدرسه را بشناسیم» چه چیزی را معرفی می‌کند؟', a: 'بخش‌های مختلف مدرسه مانند کلاس، دفتر مدیر، کتابخانه، آزمایشگاه، حیاط، آبدارخانه، سرویس بهداشتی' },
+        { q: 'مکان‌های مدرسه را نام ببرید.', a: 'کلاس درس، دفتر مدیریت، دفتر معلمان، کتابخانه، آزمایشگاه، حیاط، بوفه، آبدارخانه، سرویس بهداشتی' },
+        { q: 'کتابخانه‌ی مدرسه چه فایده‌ای دارد؟', a: 'دسترسی به کتاب‌ها و منابع علمی، افزایش دانش و تقویت عادت کتاب‌خوانی' },
+        { q: 'آزمایشگاه مدرسه چه کاربردی دارد؟', a: 'انجام آزمایش‌های علمی و یادگیری عملی' },
+        { q: 'چگونه از مدرسه مراقبت کنیم؟', a: 'تمیز نگه داشتن کلاس، آسیب نرساندن به اموال مدرسه، احترام به معلمان و کارکنان' },
+        { q: 'با همکلاسی‌های خود چگونه رفتار کنیم؟', a: 'با احترام، مهربانی، همکاری و بدون دعوا و تمسخر' },
+        { q: 'مدرسه چه نقشی در زندگی ما دارد؟', a: 'محل یادگیری علم، مهارت، اخلاق و دوستی' }
+      ]
+    },
+    {
+      key: 'f7', emoji: '🚦', title: 'فصل ۷: از خانه تا مدرسه (درس ۲۰ تا ۲۳)',
+      questions: [
+        { q: 'درس ۲۰ «خانه‌ی شما کجاست؟» درباره‌ی چیست؟', a: 'شناخت موقعیت خانه و آدرس آن' },
+        { q: 'چرا باید آدرس خانه‌ی خود را بدانیم؟', a: 'برای پیدا کردن مسیر، راهنمایی دیگران، در مواقع اضطراری و تماس با اورژانس' },
+        { q: 'آدرس خانه شامل چه اطلاعاتی است؟', a: 'نام خیابان، کوچه، پلاک، نام محله و شهر' },
+        { q: 'درس ۲۱ «جهت‌های اصلی» چه چیزی را آموزش می‌دهد؟', a: 'شناخت چهار جهت اصلی (شمال، جنوب، شرق، غرب)' },
+        { q: 'جهت‌های اصلی را نام ببرید.', a: 'شمال، جنوب، شرق، غرب' },
+        { q: 'چگونه جهت‌ها را تشخیص دهیم؟', a: 'با استفاده از قطب‌نما، خورشید (طلوع از شرق، غروب در غرب)' },
+        { q: 'درس ۲۲ «پُست» درباره‌ی چیست؟', a: 'معرفی اداره‌ی پست و خدمات آن' },
+        { q: 'اداره‌ی پست چه خدماتی ارائه می‌دهد؟', a: 'ارسال نامه، بسته، مرسوله و پول' },
+        { q: 'چه زمانی از پست استفاده می‌کنیم؟', a: 'وقتی می‌خواهیم چیزی را به شهر یا فرد دیگری بفرستیم.' },
+        { q: 'درس ۲۳ «ایمنی در کوچه و خیابان» چه آموزشی می‌دهد؟', a: 'رعایت قوانین عبور و مرور و نکات ایمنی هنگام رفتن به مدرسه' },
+        { q: 'هنگام عبور از خیابان چه نکاتی را رعایت کنیم؟', a: 'از خط‌کشی عابر پیاده عبور کنیم، چراغ راهنما را رعایت کنیم، دست در دست بزرگ‌تر باشیم، از بازی در خیابان پرهیز کنیم.' },
+        { q: 'چراغ راهنما چه رنگ‌هایی دارد و هر کدام چه معنایی دارند؟', a: 'قرمز: توقف، زرد: احتیاط، سبز: حرکت' },
+        { q: 'چرا باید قوانین عبور و مرور را رعایت کنیم؟', a: 'برای حفظ جان خود و دیگران و جلوگیری از تصادف' },
+        { q: 'هنگام سوار شدن به سرویس مدرسه چه نکاتی را رعایت کنیم؟', a: 'سوار شدن به موقع، بستن کمربند، نشستن در جای خود، احترام به راننده و دیگران' },
+        { q: 'چه کارهایی برای ایمنی در کوچه انجام دهیم؟', a: 'بازی نکردن در کوچه، احتیاط هنگام عبور وسایل نقلیه، توجه به علامت‌های راهنمایی و رانندگی' }
+      ]
+    }
+  ];
+
+  // ===== رندر سوالات =====
+  function renderAll() {
+    const area = document.getElementById('questionsArea');
+    area.innerHTML = '';
+
+    lessonsData.forEach((lesson) => {
+      const section = document.createElement('div');
+      section.className = 'lesson-section';
+      section.dataset.lesson = lesson.key;
+
+      const title = document.createElement('div');
+      title.className = 'lesson-title ' + lesson.key;
+      title.innerHTML = `<span class="emoji">${lesson.emoji}</span> ${lesson.title}`;
+      section.appendChild(title);
+
+      const container = document.createElement('div');
+      container.className = 'questions-container';
+
+      lesson.questions.forEach((item, qi) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.dataset.lesson = lesson.key;
+        card.dataset.searchText = (item.q + ' ' + item.a).toLowerCase().replace(/<[^>]+>/g, '');
+
+        card.innerHTML = `
+          <div class="question-header">
+            <div class="question-number">${qi + 1}</div>
+            <div class="question-text">${item.q}</div>
+            <div class="toggle-icon">▼</div>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <span class="check">✅</span>
+              <p>${item.a}</p>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.question-header').addEventListener('click', () => {
+          card.classList.toggle('open');
+        });
+
+        container.appendChild(card);
+      });
+
+      section.appendChild(container);
+      area.appendChild(section);
+    });
+  }
+
+  renderAll();
+
+  // ===== فیلتر =====
+  const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      document.querySelectorAll('.lesson-section').forEach(sec => {
+        sec.style.display = (filter === 'all' || sec.dataset.lesson === filter) ? 'block' : 'none';
+      });
+      applySearch();
+    });
+  });
+
+  // ===== جستجو =====
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', applySearch);
+
+  function applySearch() {
+    const term = searchInput.value.trim().toLowerCase();
+    let anyVisible = false;
+    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+
+    document.querySelectorAll('.lesson-section').forEach(sec => {
+      const cards = sec.querySelectorAll('.question-card');
+      let sectionHasVisible = false;
+
+      cards.forEach(card => {
+        const text = card.dataset.searchText;
+        if (term === '' || text.includes(term)) {
+          card.style.display = 'block';
+          sectionHasVisible = true;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (activeFilter === 'all' || sec.dataset.lesson === activeFilter) {
+        sec.style.display = sectionHasVisible ? 'block' : 'none';
+      } else {
+        sec.style.display = 'none';
+      }
+
+      if (sectionHasVisible) anyVisible = true;
+    });
+
+    document.getElementById('noResult').style.display = anyVisible ? 'none' : 'block';
+  }
+
+  // ===== باز/بستن همه =====
+  document.getElementById('expandAll').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.add('open'));
+  });
+  document.getElementById('collapseAll').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.remove('open'));
+  });
+
+  // ===== چاپ =====
+  document.getElementById('printBtn').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.add('open'));
+    setTimeout(() => {
+      window.print();
+    }, 400);
+  });
+
+  // ===== باز کردن اولین سوال هر درس =====
+  document.querySelectorAll('.lesson-section').forEach(sec => {
+    const first = sec.querySelector('.question-card');
+    if (first) first.classList.add('open');
+  });
+
+</script>
+
+</body>
+</html>

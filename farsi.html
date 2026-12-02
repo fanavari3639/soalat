@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوالات تعاملی فارسی و نگارش سوم دبستان</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #fdf6e3 0%, #e8f5e9 50%, #e3f2fd 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #2e3b2e;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    text-align: center;
+    background: linear-gradient(135deg, #26c6da, #00acc1, #00838f);
+    border-radius: 30px;
+    padding: 30px 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0, 172, 193, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '📖';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.15;
+    top: -20px;
+    left: -20px;
+    transform: rotate(-15deg);
+  }
+  .header::after {
+    content: '✏️';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.15;
+    bottom: -30px;
+    right: -20px;
+    transform: rotate(15deg);
+  }
+  .header h1 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 8px;
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .header p {
+    font-size: 1rem;
+    color: #e0f7fa;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  .header .teacher-badge {
+    display: inline-block;
+    background: #fff;
+    border-radius: 20px;
+    padding: 6px 18px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: #00838f;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== Toolbar ===== */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-btn {
+    background: #fff;
+    border: 3px solid #b2ebf2;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: #00695c;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .filter-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  }
+  .filter-btn.active {
+    background: #26c6da;
+    color: #fff;
+    border-color: #00acc1;
+    box-shadow: 0 6px 18px rgba(38, 198, 218, 0.4);
+  }
+  .print-btn {
+    background: linear-gradient(135deg, #ff7043, #f4511e);
+    color: #fff;
+    border-color: #e64a19;
+    font-weight: 900;
+  }
+  .print-btn:hover {
+    box-shadow: 0 6px 18px rgba(244, 81, 30, 0.5);
+  }
+
+  .search-box {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 50px;
+    padding: 5px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 3px solid #b2ebf2;
+  }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 10px;
+    background: transparent;
+    color: #333;
+  }
+  .search-box .icon { font-size: 1.3rem; }
+
+  /* ===== Lesson Sections ===== */
+  .lesson-section {
+    margin-bottom: 30px;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .lesson-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 20px 20px 0 0;
+    margin-bottom: 0;
+  }
+  .lesson-title .emoji { font-size: 1.6rem; }
+
+  .lesson-title.c1 { background: linear-gradient(135deg,#42a5f5,#1e88e5); }
+  .lesson-title.c2 { background: linear-gradient(135deg,#66bb6a,#43a047); }
+  .lesson-title.c3 { background: linear-gradient(135deg,#ab47bc,#8e24aa); }
+  .lesson-title.c4 { background: linear-gradient(135deg,#ffa726,#fb8c00); }
+  .lesson-title.c5 { background: linear-gradient(135deg,#ec407a,#d81b60); }
+  .lesson-title.c6 { background: linear-gradient(135deg,#5c6bc0,#3949ab); }
+  .lesson-title.c7 { background: linear-gradient(135deg,#26a69a,#00897b); }
+  .lesson-title.c8 { background: linear-gradient(135deg,#8d6e63,#6d4c41); }
+  .lesson-title.c9 { background: linear-gradient(135deg,#ff7043,#f4511e); }
+  .lesson-title.c10 { background: linear-gradient(135deg,#9ccc65,#7cb342); }
+  .lesson-title.c11 { background: linear-gradient(135deg,#78909c,#546e7a); }
+  .lesson-title.c12 { background: linear-gradient(135deg,#d4e157,#c0ca33); }
+  .lesson-title.c13 { background: linear-gradient(135deg,#ef5350,#e53935); }
+  .lesson-title.c14 { background: linear-gradient(135deg,#29b6f6,#0288d1); }
+  .lesson-title.c15 { background: linear-gradient(135deg,#7e57c2,#5e35b1); }
+  .lesson-title.c16 { background: linear-gradient(135deg,#26c6da,#00acc1); }
+
+  .questions-container {
+    background: #fff;
+    border-radius: 0 0 20px 20px;
+    padding: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+  }
+
+  /* ===== Question Card ===== */
+  .question-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: #fafafa;
+  }
+  .question-card:hover {
+    border-color: #80deea;
+    box-shadow: 0 4px 12px rgba(38,198,218,0.15);
+  }
+  .question-card.open {
+    border-color: #26c6da;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(38,198,218,0.2);
+  }
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .question-header:hover { background: #e0f7fa; }
+  .question-number {
+    background: linear-gradient(135deg,#26c6da,#00acc1);
+    color: #fff;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(0,172,193,0.3);
+  }
+  .question-text {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #00695c;
+    line-height: 1.8;
+    padding-top: 4px;
+  }
+  .toggle-icon {
+    font-size: 1.2rem;
+    color: #26c6da;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+  .question-card.open .toggle-icon { transform: rotate(180deg); }
+
+  .answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    background: linear-gradient(135deg,#e0f7fa,#e0f2f1);
+    padding: 0 14px;
+  }
+  .question-card.open .answer {
+    max-height: 800px;
+    padding: 12px 14px;
+  }
+  .answer-inner {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .answer-inner .check { font-size: 1.2rem; flex-shrink: 0; }
+  .answer-inner p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #00695c;
+    font-weight: 600;
+  }
+  .answer-inner ul {
+    margin: 6px 0 0 0;
+    padding-right: 18px;
+  }
+  .answer-inner li {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #00695c;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 22px;
+    margin-top: 25px;
+    background: linear-gradient(135deg,#e0f7fa,#b2ebf2);
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+  }
+  .footer p {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #00695c;
+  }
+  .footer .stars {
+    font-size: 1.6rem;
+    margin-top: 6px;
+    letter-spacing: 4px;
+  }
+
+  .no-result {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.2rem;
+    color: #999;
+    display: none;
+  }
+
+  /* ===== Print Styles ===== */
+  @media print {
+    .toolbar,
+    .search-box,
+    .header::before,
+    .header::after,
+    .toggle-icon,
+    .no-result,
+    .footer .stars {
+      display: none !important;
+    }
+
+    body {
+      background: #fff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: #000 !important;
+      font-size: 11pt;
+    }
+
+    .header {
+      background: #fff !important;
+      box-shadow: none !important;
+      border-bottom: 3px solid #333;
+      border-radius: 0 !important;
+      padding: 10px 0 !important;
+      margin-bottom: 15px !important;
+    }
+    .header h1 {
+      color: #000 !important;
+      font-size: 16pt !important;
+      text-shadow: none !important;
+    }
+    .header p {
+      color: #444 !important;
+      font-size: 10pt !important;
+    }
+    .header .teacher-badge {
+      background: #f0f0f0 !important;
+      color: #000 !important;
+      box-shadow: none !important;
+      border: 1px solid #ccc;
+      font-size: 9pt !important;
+      margin-top: 6px !important;
+      padding: 4px 12px !important;
+    }
+
+    .lesson-section {
+      page-break-inside: avoid;
+      margin-bottom: 15px !important;
+      animation: none !important;
+    }
+
+    .lesson-title {
+      background: #f0f0f0 !important;
+      color: #000 !important;
+      font-size: 13pt !important;
+      padding: 8px 12px !important;
+      border-radius: 8px 8px 0 0 !important;
+      border: 1px solid #999;
+      border-bottom: none;
+      page-break-after: avoid;
+    }
+    .lesson-title .emoji { font-size: 14pt !important; }
+
+    .questions-container {
+      background: #fff !important;
+      box-shadow: none !important;
+      border: 1px solid #999;
+      border-top: none;
+      padding: 8px !important;
+      border-radius: 0 0 8px 8px !important;
+    }
+
+    .question-card {
+      border: 1px solid #ccc !important;
+      background: #fff !important;
+      box-shadow: none !important;
+      margin-bottom: 6px !important;
+      border-radius: 6px !important;
+      page-break-inside: avoid;
+    }
+    .question-card.open {
+      box-shadow: none !important;
+      border-color: #999 !important;
+    }
+
+    .question-header {
+      padding: 6px 10px !important;
+      cursor: default !important;
+      background: #fff !important;
+    }
+    .question-header:hover { background: #fff !important; }
+
+    .question-number {
+      background: #444 !important;
+      color: #fff !important;
+      box-shadow: none !important;
+      min-width: 24px !important;
+      height: 24px !important;
+      font-size: 9pt !important;
+    }
+
+    .question-text {
+      color: #000 !important;
+      font-size: 10.5pt !important;
+      padding-top: 2px !important;
+    }
+
+    .answer {
+      max-height: none !important;
+      overflow: visible !important;
+      padding: 6px 10px !important;
+      background: #f9f9f9 !important;
+      border-top: 1px dashed #bbb;
+    }
+    .answer-inner .check { display: none !important; }
+    .answer-inner p,
+    .answer-inner li {
+      color: #222 !important;
+      font-size: 10pt !important;
+    }
+
+    .footer {
+      background: #fff !important;
+      box-shadow: none !important;
+      border-top: 2px solid #333;
+      border-radius: 0 !important;
+      margin-top: 15px !important;
+      padding: 8px 0 !important;
+    }
+    .footer p { color: #000 !important; font-size: 10pt !important; }
+
+    @page {
+      size: A4;
+      margin: 12mm 10mm 12mm 10mm;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .header h1 { font-size: 1.4rem; }
+    .header p { font-size: 0.8rem; }
+    .lesson-title { font-size: 0.95rem; padding: 10px 14px; }
+    .question-text { font-size: 0.85rem; }
+    .filter-btn { font-size: 0.72rem; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📖 سوالات تعاملی فارسی و نگارش سوم دبستان ✏️</h1>
+  <p>تمام فصل‌ها – با کلیک روی هر سوال، پاسخ آن را ببینید!</p>
+  <div class="teacher-badge">👩‍🏫 تهیه‌کننده: محدثه موسوی – کلاس سوم ۱ – دبستان پروین اعتصامی – ناحیه ۱ اهواز</div>
+</div>
+
+<div class="toolbar" id="toolbar">
+  <button class="filter-btn active" data-filter="all">📚 همه درس‌ها</button>
+  <button class="filter-btn" data-filter="c1">🌈 ستایش</button>
+  <button class="filter-btn" data-filter="c2">🏘️ فصل ۱: نهادها</button>
+  <button class="filter-btn" data-filter="c3">🧼 فصل ۲: بهداشت</button>
+  <button class="filter-btn" data-filter="c4">🤝 فصل ۳: اخلاق فردی-اجتماعی</button>
+  <button class="filter-btn" data-filter="c5">🛤️ فصل ۴: راه زندگی</button>
+  <button class="filter-btn" data-filter="c6">🎨 فصل ۵: هنر و ادب</button>
+  <button class="filter-btn" data-filter="c7">🇮🇷 فصل ۶: ایران من</button>
+  <button class="filter-btn" data-filter="c8">🌳 فصل ۷: طبیعت</button>
+  <button class="filter-btn" data-filter="c9">📝 نگارش فارسی</button>
+  <button class="filter-btn" id="expandAll">🔽 باز کردن همه</button>
+  <button class="filter-btn" id="collapseAll">🔼 بستن همه</button>
+  <button class="filter-btn print-btn" id="printBtn">🖨️ چاپ (A4)</button>
+</div>
+
+<div class="search-box">
+  <span class="icon">🔍</span>
+  <input type="text" id="searchInput" placeholder="جستجو در سوالات...">
+</div>
+
+<div id="questionsArea"></div>
+
+<div class="no-result" id="noResult">😕 سوالی با این کلمه پیدا نشد!</div>
+
+<div class="footer">
+  <p>✅ موفق باشید! یادگیری همراه با بازی و شادی 🌟</p>
+  <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+</div>
+
+<script>
+  // ===== داده‌های تمام فصل‌های فارسی و نگارش =====
+  const lessonsData = [
+    {
+      key: 'c1', emoji: '🌈', title: 'ستایش: خداوند رنگین‌کمان',
+      questions: [
+        { q: 'شاعر ستایش «خداوند رنگین‌کمان» کیست؟', a: 'محمود پوروهاب' },
+        { q: 'در ستایش، خداوند چه چیزهایی را آفریده است؟', a: 'پروانه‌های قشنگ، درخت، گل، سبزه، آب و هوا، سخنک رنگ‌رنگ' },
+        { q: 'شاعر در ستایش چه دلی از خدا می‌خواهد؟', a: 'دلی ساده و آسمانی، دلی صاف و بی‌کینه مانند آب، دلی روشن و گرم چون آفتاب' },
+        { q: 'به نظر شاعر، چه چیزی از خنده‌ی مادر صمیمی‌تر است؟', a: 'خدایی که از بوی گل بهتر است' },
+        { q: 'کلمه‌ی «سخنک» در ستایش به چه معناست؟', a: 'سخن‌گوی، سخن‌آفرین (خداوند سخن‌های رنگ‌رنگ)' },
+        { q: 'شعر ستایش چند بیت دارد؟', a: 'شش بیت (شش مصراع دوتایی)' },
+        { q: 'در ستایش، شاعر خدا را با چه نامی صدا می‌زند؟', a: 'خداوند رنگین‌کمان، خداوند بخشنده‌ی مهربان' },
+        { q: 'منظور از «دلی صاف و بی‌کینه مانند آب» چیست؟', a: 'دلی پاک و بدون کینه و دشمنی، مانند آب زلال و صاف' }
+      ]
+    },
+    {
+      key: 'c2', emoji: '🏘️', title: 'فصل ۱: نهادها – درس ۱: محله‌ی ما',
+      questions: [
+        { q: 'درس «محله‌ی ما» درباره‌ی چه چیزی است؟', a: 'درباره‌ی همکاری و همیاری مردم محله با یکدیگر' },
+        { q: 'در محله‌ی ما چه نهادهایی وجود دارد؟', a: 'مسجد، مدرسه، کتابخانه، پارک، مغازه‌ها، درمانگاه' },
+        { q: 'چرا همکاری در محله مهم است؟', a: 'چون باعث آبادانی، امنیت و صمیمیت بین همسایه‌ها می‌شود.' },
+        { q: 'مردم محله برای تمیزی محله چه کارهایی انجام می‌دهند؟', a: 'جمع‌آوری زباله، نظافت کوچه‌ها، کاشتن گل و درخت' },
+        { q: 'کودکان در محله چه وظایفی دارند؟', a: 'احترام به بزرگ‌ترها، رعایت نظافت، کمک به همسایه‌ها، بازی در جای مناسب' },
+        { q: '«نهاد» به چه معناست؟', a: 'سازمان‌ها و مکان‌هایی که برای خدمت به مردم تشکیل می‌شوند، مانند مسجد و مدرسه' },
+        { q: 'شعر «پدربزرگ» در این فصل درباره‌ی چیست؟', a: 'درباره‌ی مهربانی و خاطرات پدربزرگ است.' },
+        { q: 'داستان «قصه‌ی تنگ بلور» چه پیامی دارد؟', a: 'پیام همدلی و کمک به دیگران در هنگام نیاز' },
+        { q: 'مَثَل این فصل چیست؟', a: '«با یک گل بهار نمی‌شود»' },
+        { q: 'مَثَل «با یک گل بهار نمی‌شود» یعنی چه؟', a: 'یعنی کار بزرگ با یک نفر انجام نمی‌شود؛ برای رسیدن به هدف بزرگ باید همه با هم همکاری کنند.' }
+      ]
+    },
+    {
+      key: 'c3', emoji: '🧼', title: 'فصل ۲: بهداشت – درس ۳: آسمان آبی، طبیعت پاک',
+      questions: [
+        { q: 'درس «آسمان آبی، طبیعت پاک» درباره‌ی چه چیزی است؟', a: 'درباره‌ی اهمیت هوای پاک و حفظ محیط زیست' },
+        { q: 'چه چیزهایی باعث آلودگی هوا می‌شود؟', a: 'دود کارخانه‌ها، دود ماشین‌ها، سوزاندن زباله، قطع درختان' },
+        { q: 'برای پاک ماندن هوا چه کارهایی باید انجام دهیم؟', a: 'کاشتن درخت، استفاده از وسایل نقلیه‌ی عمومی، کاهش مصرف سوخت' },
+        { q: 'شعر «هم‌بازی» درباره‌ی چیست؟', a: 'درباره‌ی بازی کودکان با طبیعت و اهمیت آن' },
+        { q: 'درس «آواز گنجشک» چه پیامی دارد؟', a: 'پیام مهربانی با حیوانات و حفظ محیط زیست' },
+        { q: 'داستان «مورچه‌ریزه» درباره‌ی چیست؟', a: 'درباره‌ی تلاش و کوشش و اهمیت کوچک بودن نیست؛ هر کس می‌تواند مفید باشد.' },
+        { q: 'مَثَل این فصل چیست؟', a: '«آب که از سر گذشت، چه یک وجب چه صد وجب»' },
+        { q: 'مَثَل «آب که از سر گذشت، چه یک وجب چه صد وجب» یعنی چه؟', a: 'یعنی وقتی کار از حد گذشت، کم و زیاد آن تفاوتی ندارد؛ باید پیش از خراب شدن، جلوی آن را گرفت.' },
+        { q: 'برای تمیز نگه داشتن محیط زیست چه کارهایی انجام دهیم؟', a: 'زباله را در سطل بریزیم، درخت بکاریم، از آلودگی هوا و آب جلوگیری کنیم.' },
+        { q: 'چرا بهداشت فردی مهم است؟', a: 'چون باعث سلامتی بدن و جلوگیری از بیماری می‌شود.' }
+      ]
+    },
+    {
+      key: 'c4', emoji: '🤝', title: 'فصل ۳: اخلاق فردی-اجتماعی – درس ۵: بلدرچین و برزگر',
+      questions: [
+        { q: 'داستان «بلدرچین و برزگر» درباره‌ی چیست؟', a: 'درباره‌ی مهربانی و کمک به حیوانات و قدردانی' },
+        { q: 'درس «فداکاران» چه پیامی دارد؟', a: 'پیام فداکاری و از خودگذشتگی برای دیگران' },
+        { q: 'شعر «مثل باران» درباره‌ی چیست؟', a: 'درباره‌ی مهربانی و بخشش مانند باران' },
+        { q: 'درس «کار نیک» چه آموزشی می‌دهد؟', a: 'اهمیت انجام کار خوب و نیکویی به دیگران' },
+        { q: 'داستان «پری کوچولو» درباره‌ی چیست؟', a: 'درباره‌ی مهربانی و کمک به دیگران' },
+        { q: 'حکایت این فصل چه داستانی است؟', a: 'حکایت درباره‌ی اخلاق و رفتار نیک' },
+        { q: 'چرا باید به دیگران کمک کنیم؟', a: 'چون باعث شادی خود و دیگران می‌شود و جامعه را بهتر می‌کند.' },
+        { q: 'فداکاری یعنی چه؟', a: 'از خودگذشتن برای کمک به دیگران و انجام کار خوب' },
+        { q: 'یک مثال از کار نیک بزنید.', a: 'کمک به همسایه‌ی پیر، دادن صدقه، کمک به نیازمندان' },
+        { q: 'در داستان «بلدرچین و برزگر» چه درسی می‌آموزیم؟', a: 'مهربانی با حیوانات و قدردانی از کمک دیگران' }
+      ]
+    },
+    {
+      key: 'c5', emoji: '🛤️', title: 'فصل ۴: راه زندگی – درس ۸: پیراهن بهشتی',
+      questions: [
+        { q: 'درس «پیراهن بهشتی» درباره‌ی چیست؟', a: 'درباره‌ی مهربانی و کمک به نیازمندان' },
+        { q: 'شعر «لحظه‌ی سبز دعا» درباره‌ی چیست؟', a: 'درباره‌ی دعا و نیایش با خدا' },
+        { q: 'درس «بوی نرگس» چه پیامی دارد؟', a: 'پیام مهربانی و عطر خوبی و خوش‌اخلاقی' },
+        { q: 'داستان «حوض فیروزه‌ای» درباره‌ی چیست؟', a: 'درباره‌ی پاکی و صداقت' },
+        { q: 'مَثَل این فصل چیست؟', a: '«هر چه کنی به خود کنی، گر همه نیک و بد کنی»' },
+        { q: 'مَثَل «هر چه کنی به خود کنی» یعنی چه؟', a: 'یعنی نتیجه‌ی کارهای ما به خودمان برمی‌گردد؛ اگر خوبی کنیم، خوبی می‌بینیم و اگر بدی کنیم، بدی.' },
+        { q: 'راه زندگی درست چیست؟', a: 'راستگویی، مهربانی، احترام به دیگران، انجام کار نیک' },
+        { q: 'چرا دعا کردن مهم است؟', a: 'چون با خدا ارتباط برقرار می‌کنیم و آرامش می‌گیریم.' },
+        { q: '«پیراهن بهشتی» چه درسی به ما می‌دهد؟', a: 'کمک به نیازمندان و بخشندگی' },
+        { q: 'خوش‌اخلاقی چه تأثیری دارد؟', a: 'باعث جذب دیگران و ایجاد محبت و صمیمیت می‌شود.' }
+      ]
+    },
+    {
+      key: 'c6', emoji: '🎨', title: 'فصل ۵: هنر و ادب – درس ۱۰: یار مهربان',
+      questions: [
+        { q: '«یار مهربان» به چه چیزی اشاره دارد؟', a: 'به کتاب' },
+        { q: 'شعر «نقاش دنیا» درباره‌ی چیست؟', a: 'درباره‌ی زیبایی‌های دنیا و نقاشی خداوند' },
+        { q: 'درس «نویسنده‌ی بزرگ» درباره‌ی کیست؟', a: 'درباره‌ی یک نویسنده و اهمیت نوشتن' },
+        { q: 'داستان «خواب خلیفه» درباره‌ی چیست؟', a: 'درباره‌ی عدالت و انصاف' },
+        { q: 'حکایت این فصل چه آموزشی دارد؟', a: 'آموزش ادب و اخلاق' },
+        { q: 'چرا کتاب «یار مهربان» نامیده می‌شود؟', a: 'چون کتاب همیشه با ماست، به ما دانش می‌آموزد و ما را تنها نمی‌گذارد.' },
+        { q: 'کتاب خواندن چه فایده‌هایی دارد؟', a: 'افزایش دانش، تقویت زبان، پرورش imagination و خلاقیت، سرگرمی مفید' },
+        { q: 'نقاش دنیا کیست؟', a: 'خداوند' },
+        { q: 'چرا نویسندگی هنر است؟', a: 'چون با کلمات می‌توان دنیایی زیبا ساخت و احساسات را بیان کرد.' },
+        { q: 'داستان «خواب خلیفه» چه درسی می‌دهد؟', a: 'عدالت و رسیدگی به حال مردم' }
+      ]
+    },
+    {
+      key: 'c7', emoji: '🇮🇷', title: 'فصل ۶: ایران من – درس ۱۲: ایران عزیز',
+      questions: [
+        { q: 'درس «ایران عزیز» درباره‌ی چیست؟', a: 'درباره‌ی زیبایی‌ها و افتخارات ایران' },
+        { q: 'شعر «وطن» درباره‌ی چیست؟', a: 'درباره‌ی عشق به وطن و ایران' },
+        { q: 'درس «ایران آباد» چه پیامی دارد؟', a: 'پیام آبادانی و پیشرفت ایران' },
+        { q: 'داستان «بوی سیب و یاس» درباره‌ی چیست؟', a: 'درباره‌ی خاطرات و عطر و بوی وطن' },
+        { q: 'حکایت این فصل چه آموزشی دارد؟', a: 'آموزش میهن‌دوستی و افتخار به ایران' },
+        { q: 'ایران چه زیبایی‌هایی دارد؟', a: 'کوه‌ها، جنگل‌ها، دریاها، کویرها، آثار تاریخی و فرهنگ غنی' },
+        { q: 'چرا باید به ایران افتخار کنیم؟', a: 'چون سرزمینی با تاریخ کهن، دانشمندان بزرگ و فرهنگ غنی است.' },
+        { q: 'برای آبادانی ایران چه کارهایی می‌توانیم انجام دهیم؟', a: 'درس خواندن، تلاش و کوشش، حفظ محیط زیست، احترام به فرهنگ' },
+        { q: 'درس آزاد (درس ۱۳) چیست؟', a: 'درسی که معلم و دانش‌آموزان با توجه به نیاز و علاقه‌ی خود انتخاب می‌کنند.' },
+        { q: '«ایران عزیز» چه احساسی را در ما ایجاد می‌کند؟', a: 'احساس عشق، غرور و افتخار به وطن' }
+      ]
+    },
+    {
+      key: 'c8', emoji: '🌳', title: 'فصل ۷: طبیعت – درس ۱۵: دریا',
+      questions: [
+        { q: 'درس «دریا» درباره‌ی چیست؟', a: 'درباره‌ی زیبایی‌ها و ویژگی‌های دریا' },
+        { q: 'درس «اگر جنگل نباشد» چه پیامی دارد؟', a: 'اهمیت جنگل‌ها و حفظ آن‌ها' },
+        { q: 'شعر «بهاران» درباره‌ی چیست؟', a: 'درباره‌ی زیبایی‌های بهار و طبیعت' },
+        { q: 'درس «چشم‌های آسمان» درباره‌ی چیست؟', a: 'درباره‌ی ستارگان و آسمان' },
+        { q: 'داستان «آفرینش حلزون» درباره‌ی چیست؟', a: 'درباره‌ی شگفتی‌های آفرینش' },
+        { q: 'حکایت این فصل چه آموزشی دارد؟', a: 'آموزش شکرگزاری از نعمت‌های طبیعت' },
+        { q: 'چرا دریا مهم است؟', a: 'منبع آب، غذا، حمل‌ونقل، زیبایی و آرامش' },
+        { q: 'اگر جنگل نباشد چه اتفاقی می‌افتد؟', a: 'هوا آلوده می‌شود، خاک فرسایش می‌یابد، حیوانات بی‌خانه می‌شوند و باران کم می‌شود.' },
+        { q: 'چرا بهار فصل زیبایی است؟', a: 'چون طبیعت زنده می‌شود، گل‌ها می‌شکفند و هوا معتدل می‌شود.' },
+        { q: 'ستارگان چه نقشی در آسمان دارند؟', a: 'روشنایی شب، راهنمایی مسافران، زیبایی آسمان' },
+        { q: 'نیایش پایان کتاب درباره‌ی چیست؟', a: 'دعا و نیایش با خداوند' }
+      ]
+    },
+    {
+      key: 'c9', emoji: '📝', title: 'نگارش فارسی سوم دبستان',
+      questions: [
+        { q: 'نگارش یعنی چه؟', a: 'نوشتن متن و بیان thoughts و احساسات با کلمات' },
+        { q: 'برای نوشتن یک متن خوب چه چیزهایی لازم است؟', a: 'فکر کردن، مرتب کردن ideas، استفاده از کلمات مناسب، رعایت نشانه‌ها' },
+        { q: 'نشانه‌های نگارشی را نام ببرید.', a: 'نقطه (.)، ویرگول (،)، علامت سوال (?), علامت تعجب (!)، دو نقطه (:)' },
+        { q: 'نقطه (.) چه کاربردی دارد؟', a: 'در پایان جمله‌ی خبری استفاده می‌شود.' },
+        { q: 'ویرگول (،) چه کاربردی دارد؟', a: 'برای جدا کردن اجزای جمله و ایجاد مکث کوتاه استفاده می‌شود.' },
+        { q: 'علامت سوال (؟) چه کاربردی دارد؟', a: 'در پایان جمله‌ی پرسشی استفاده می‌شود.' },
+        { q: 'علامت تعجب (!) چه کاربردی دارد؟', a: 'برای بیان احساسات شدید مانند تعجب، شادی، غم استفاده می‌شود.' },
+        { q: 'دو نقطه (:) چه کاربردی دارد؟', a: 'برای آوردن مثال یا توضیح بیشتر استفاده می‌شود.' },
+        { q: 'چگونه یک انشا بنویسیم؟', a: 'موضوع را انتخاب کنیم، فکر کنیم، مقدمه، بدنه و نتیجه‌گیری بنویسیم.' },
+        { q: 'مقدمه در انشا چیست؟', a: 'بخش اول انشا که موضوع را معرفی می‌کند.' },
+        { q: 'نتیجه‌گیری در انشا چیست؟', a: 'بخش پایانی انشا که جمع‌بندی و پیام اصلی را بیان می‌کند.' },
+        { q: 'چرا باید با خط خوانا بنویسیم؟', a: 'تا دیگران بتوانند نوشته‌ی ما را بخوانند و منظور ما را بفهمند.' },
+        { q: 'چگونه spelling کلمات را درست بنویسیم؟', a: 'با دقت خواندن، تمرین نوشتن و توجه به حروف کلمه' },
+        { q: 'در نگارش، «توصیف» یعنی چه؟', a: 'بیان جزئیات یک مکان، شخص یا شیء با کلمات' },
+        { q: 'چند کلمه‌ی هم‌خانواده مثال بزنید.', a: 'کتاب، کتابخانه، کاتب، مکتب (همه از ریشه‌ی «کتب»)' },
+        { q: 'در نوشتن، «خاطره» چیست؟', a: 'بیان اتفاقی که در گذشته برای ما افتاده است.' },
+        { q: 'چگونه می‌توانیم نوشته‌ی خود را جذاب‌تر کنیم؟', a: 'استفاده از تشبیه، تصویرسازی، کلمات زیبا و احساسات' },
+        { q: 'در نگارش، «نامه» چه بخش‌هایی دارد؟', a: 'تاریخ، سلام، متن نامه، خداحافظی و امضا' },
+        { q: 'چرا باید به بزرگ‌ترها احترام بگذاریم و در نوشته‌هایمان رعایت کنیم؟', a: 'چون ادب و احترام در نوشتار نیز مهم است.' },
+        { q: 'یکی از اهداف مهم درس نگارش چیست؟', a: 'تقویت مهارت نوشتن و بیان درست thoughts و احساسات' }
+      ]
+    }
+  ];
+
+  // ===== رندر سوالات =====
+  function renderAll() {
+    const area = document.getElementById('questionsArea');
+    area.innerHTML = '';
+
+    lessonsData.forEach((lesson) => {
+      const section = document.createElement('div');
+      section.className = 'lesson-section';
+      section.dataset.lesson = lesson.key;
+
+      const title = document.createElement('div');
+      title.className = 'lesson-title ' + lesson.key;
+      title.innerHTML = `<span class="emoji">${lesson.emoji}</span> ${lesson.title}`;
+      section.appendChild(title);
+
+      const container = document.createElement('div');
+      container.className = 'questions-container';
+
+      lesson.questions.forEach((item, qi) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.dataset.lesson = lesson.key;
+        card.dataset.searchText = (item.q + ' ' + item.a).toLowerCase().replace(/<[^>]+>/g, '');
+
+        card.innerHTML = `
+          <div class="question-header">
+            <div class="question-number">${qi + 1}</div>
+            <div class="question-text">${item.q}</div>
+            <div class="toggle-icon">▼</div>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <span class="check">✅</span>
+              <p>${item.a}</p>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.question-header').addEventListener('click', () => {
+          card.classList.toggle('open');
+        });
+
+        container.appendChild(card);
+      });
+
+      section.appendChild(container);
+      area.appendChild(section);
+    });
+  }
+
+  renderAll();
+
+  // ===== فیلتر =====
+  const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      document.querySelectorAll('.lesson-section').forEach(sec => {
+        sec.style.display = (filter === 'all' || sec.dataset.lesson === filter) ? 'block' : 'none';
+      });
+      applySearch();
+    });
+  });
+
+  // ===== جستجو =====
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', applySearch);
+
+  function applySearch() {
+    const term = searchInput.value.trim().toLowerCase();
+    let anyVisible = false;
+    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+
+    document.querySelectorAll('.lesson-section').forEach(sec => {
+      const cards = sec.querySelectorAll('.question-card');
+      let sectionHasVisible = false;
+
+      cards.forEach(card => {
+        const text = card.dataset.searchText;
+        if (term === '' || text.includes(term)) {
+          card.style.display = 'block';
+          sectionHasVisible = true;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (activeFilter === 'all' || sec.dataset.lesson === activeFilter) {
+        sec.style.display = sectionHasVisible ? 'block' : 'none';
+      } else {
+        sec.style.display = 'none';
+      }
+
+      if (sectionHasVisible) anyVisible = true;
+    });
+
+    document.getElementById('noResult').style.display = anyVisible ? 'none' : 'block';
+  }
+
+  // ===== باز/بستن همه =====
+  document.getElementById('expandAll').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.add('open'));
+  });
+  document.getElementById('collapseAll').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.remove('open'));
+  });
+
+  // ===== چاپ =====
+  document.getElementById('printBtn').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.add('open'));
+    setTimeout(() => {
+      window.print();
+    }, 400);
+  });
+
+  // ===== باز کردن اولین سوال هر درس =====
+  document.querySelectorAll('.lesson-section').forEach(sec => {
+    const first = sec.querySelector('.question-card');
+    if (first) first.classList.add('open');
+  });
+
+</script>
+
+</body>
+</html>

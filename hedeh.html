@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوالات تعاملی هدیه‌های آسمان سوم دبستان</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #e8f5e9 0%, #e0f2f1 50%, #e3f2fd 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #2e3b2e;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    text-align: center;
+    background: linear-gradient(135deg, #26a69a, #00897b, #00695c);
+    border-radius: 30px;
+    padding: 30px 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0, 137, 123, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '🕌';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.15;
+    top: -20px;
+    left: -20px;
+    transform: rotate(-15deg);
+  }
+  .header::after {
+    content: '✨';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.15;
+    bottom: -30px;
+    right: -20px;
+    transform: rotate(15deg);
+  }
+  .header h1 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 8px;
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .header p {
+    font-size: 1rem;
+    color: #e0f2f1;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  .header .teacher-badge {
+    display: inline-block;
+    background: #fff;
+    border-radius: 20px;
+    padding: 6px 18px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: #00695c;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== Toolbar ===== */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-btn {
+    background: #fff;
+    border: 3px solid #b2dfdb;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: #00695c;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .filter-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  }
+  .filter-btn.active {
+    background: #26a69a;
+    color: #fff;
+    border-color: #00897b;
+    box-shadow: 0 6px 18px rgba(38, 166, 154, 0.4);
+  }
+  .print-btn {
+    background: linear-gradient(135deg, #ff7043, #f4511e);
+    color: #fff;
+    border-color: #e64a19;
+    font-weight: 900;
+  }
+  .print-btn:hover {
+    box-shadow: 0 6px 18px rgba(244, 81, 30, 0.5);
+  }
+
+  .search-box {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 50px;
+    padding: 5px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 3px solid #b2dfdb;
+  }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 10px;
+    background: transparent;
+    color: #333;
+  }
+  .search-box .icon { font-size: 1.3rem; }
+
+  /* ===== Lesson Sections ===== */
+  .lesson-section {
+    margin-bottom: 30px;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .lesson-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 20px 20px 0 0;
+    margin-bottom: 0;
+  }
+  .lesson-title .emoji { font-size: 1.5rem; }
+
+  .lesson-title.h1 { background: linear-gradient(135deg,#42a5f5,#1e88e5); }
+  .lesson-title.h2 { background: linear-gradient(135deg,#ef5350,#e53935); }
+  .lesson-title.h3 { background: linear-gradient(135deg,#ffa726,#fb8c00); }
+  .lesson-title.h4 { background: linear-gradient(135deg,#ab47bc,#8e24aa); }
+  .lesson-title.h5 { background: linear-gradient(135deg,#26c6da,#00acc1); }
+  .lesson-title.h6 { background: linear-gradient(135deg,#8d6e63,#6d4c41); }
+  .lesson-title.h7 { background: linear-gradient(135deg,#ec407a,#d81b60); }
+  .lesson-title.h8 { background: linear-gradient(135deg,#5c6bc0,#3949ab); }
+  .lesson-title.h9 { background: linear-gradient(135deg,#26a69a,#00897b); }
+  .lesson-title.h10 { background: linear-gradient(135deg,#9ccc65,#7cb342); }
+  .lesson-title.h11 { background: linear-gradient(135deg,#ff7043,#f4511e); }
+  .lesson-title.h12 { background: linear-gradient(135deg,#78909c,#546e7a); }
+  .lesson-title.h13 { background: linear-gradient(135deg,#d4e157,#c0ca33); }
+  .lesson-title.h14 { background: linear-gradient(135deg,#7e57c2,#5e35b1); }
+  .lesson-title.h15 { background: linear-gradient(135deg,#29b6f6,#0288d1); }
+  .lesson-title.h16 { background: linear-gradient(135deg,#ffca28,#ffa000); }
+  .lesson-title.h17 { background: linear-gradient(135deg,#8bc34a,#689f38); }
+  .lesson-title.h18 { background: linear-gradient(135deg,#ba68c8,#8e24aa); }
+  .lesson-title.h19 { background: linear-gradient(135deg,#4db6ac,#00897b); }
+  .lesson-title.h20 { background: linear-gradient(135deg,#f06292,#d81b60); }
+
+  .questions-container {
+    background: #fff;
+    border-radius: 0 0 20px 20px;
+    padding: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+  }
+
+  /* ===== Question Card ===== */
+  .question-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: #fafafa;
+  }
+  .question-card:hover {
+    border-color: #80cbc4;
+    box-shadow: 0 4px 12px rgba(38,166,154,0.15);
+  }
+  .question-card.open {
+    border-color: #26a69a;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(38,166,154,0.2);
+  }
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .question-header:hover { background: #e0f2f1; }
+  .question-number {
+    background: linear-gradient(135deg,#26a69a,#00897b);
+    color: #fff;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(0,137,123,0.3);
+  }
+  .question-text {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #00695c;
+    line-height: 1.8;
+    padding-top: 4px;
+  }
+  .toggle-icon {
+    font-size: 1.2rem;
+    color: #26a69a;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+  .question-card.open .toggle-icon { transform: rotate(180deg); }
+
+  .answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    background: linear-gradient(135deg,#e0f2f1,#e8f5e9);
+    padding: 0 14px;
+  }
+  .question-card.open .answer {
+    max-height: 800px;
+    padding: 12px 14px;
+  }
+  .answer-inner {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .answer-inner .check { font-size: 1.2rem; flex-shrink: 0; }
+  .answer-inner p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #00695c;
+    font-weight: 600;
+  }
+  .answer-inner ul {
+    margin: 6px 0 0 0;
+    padding-right: 18px;
+  }
+  .answer-inner li {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #00695c;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 22px;
+    margin-top: 25px;
+    background: linear-gradient(135deg,#e0f2f1,#b2dfdb);
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+  }
+  .footer p {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #00695c;
+  }
+  .footer .stars {
+    font-size: 1.6rem;
+    margin-top: 6px;
+    letter-spacing: 4px;
+  }
+
+  .no-result {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.2rem;
+    color: #999;
+    display: none;
+  }
+
+  /* ===== Print Styles ===== */
+  @media print {
+    .toolbar,
+    .search-box,
+    .header::before,
+    .header::after,
+    .toggle-icon,
+    .no-result,
+    .footer .stars {
+      display: none !important;
+    }
+
+    body {
+      background: #fff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: #000 !important;
+      font-size: 11pt;
+    }
+
+    .header {
+      background: #fff !important;
+      box-shadow: none !important;
+      border-bottom: 3px solid #333;
+      border-radius: 0 !important;
+      padding: 10px 0 !important;
+      margin-bottom: 15px !important;
+    }
+    .header h1 {
+      color: #000 !important;
+      font-size: 16pt !important;
+      text-shadow: none !important;
+    }
+    .header p {
+      color: #444 !important;
+      font-size: 10pt !important;
+    }
+    .header .teacher-badge {
+      background: #f0f0f0 !important;
+      color: #000 !important;
+      box-shadow: none !important;
+      border: 1px solid #ccc;
+      font-size: 9pt !important;
+      margin-top: 6px !important;
+      padding: 4px 12px !important;
+    }
+
+    .lesson-section {
+      page-break-inside: avoid;
+      margin-bottom: 15px !important;
+      animation: none !important;
+    }
+
+    .lesson-title {
+      background: #f0f0f0 !important;
+      color: #000 !important;
+      font-size: 13pt !important;
+      padding: 8px 12px !important;
+      border-radius: 8px 8px 0 0 !important;
+      border: 1px solid #999;
+      border-bottom: none;
+      page-break-after: avoid;
+    }
+    .lesson-title .emoji { font-size: 14pt !important; }
+
+    .questions-container {
+      background: #fff !important;
+      box-shadow: none !important;
+      border: 1px solid #999;
+      border-top: none;
+      padding: 8px !important;
+      border-radius: 0 0 8px 8px !important;
+    }
+
+    .question-card {
+      border: 1px solid #ccc !important;
+      background: #fff !important;
+      box-shadow: none !important;
+      margin-bottom: 6px !important;
+      border-radius: 6px !important;
+      page-break-inside: avoid;
+    }
+    .question-card.open {
+      box-shadow: none !important;
+      border-color: #999 !important;
+    }
+
+    .question-header {
+      padding: 6px 10px !important;
+      cursor: default !important;
+      background: #fff !important;
+    }
+    .question-header:hover { background: #fff !important; }
+
+    .question-number {
+      background: #444 !important;
+      color: #fff !important;
+      box-shadow: none !important;
+      min-width: 24px !important;
+      height: 24px !important;
+      font-size: 9pt !important;
+    }
+
+    .question-text {
+      color: #000 !important;
+      font-size: 10.5pt !important;
+      padding-top: 2px !important;
+    }
+
+    .answer {
+      max-height: none !important;
+      overflow: visible !important;
+      padding: 6px 10px !important;
+      background: #f9f9f9 !important;
+      border-top: 1px dashed #bbb;
+    }
+    .answer-inner .check { display: none !important; }
+    .answer-inner p,
+    .answer-inner li {
+      color: #222 !important;
+      font-size: 10pt !important;
+    }
+
+    .footer {
+      background: #fff !important;
+      box-shadow: none !important;
+      border-top: 2px solid #333;
+      border-radius: 0 !important;
+      margin-top: 15px !important;
+      padding: 8px 0 !important;
+    }
+    .footer p { color: #000 !important; font-size: 10pt !important; }
+
+    @page {
+      size: A4;
+      margin: 12mm 10mm 12mm 10mm;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .header h1 { font-size: 1.4rem; }
+    .header p { font-size: 0.8rem; }
+    .lesson-title { font-size: 0.9rem; padding: 10px 12px; }
+    .question-text { font-size: 0.82rem; }
+    .filter-btn { font-size: 0.7rem; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🕌 سوالات تعاملی هدیه‌های آسمان سوم دبستان ✨</h1>
+  <p>تمام ۲۰ درس – با کلیک روی هر سوال، پاسخ آن را ببینید!</p>
+  <div class="teacher-badge">👩‍🏫 تهیه‌کننده: محدثه موسوی – کلاس سوم ۱ – دبستان پروین اعتصامی – ناحیه ۱ اهواز</div>
+</div>
+
+<div class="toolbar" id="toolbar">
+  <button class="filter-btn active" data-filter="all">📚 همه درس‌ها</button>
+  <button class="filter-btn" data-filter="h1">👕 آستین‌های خالی</button>
+  <button class="filter-btn" data-filter="h2">🌅 غروب یک روز بهاری</button>
+  <button class="filter-btn" data-filter="h3">🤲 همیشه با من</button>
+  <button class="filter-btn" data-filter="h4">🔥 در کاغ نمرود</button>
+  <button class="filter-btn" data-filter="h5">🕯️ روز دهم</button>
+  <button class="filter-btn" data-filter="h6">🏇 بانوی قهرمان</button>
+  <button class="filter-btn" data-filter="h7">🌸 بوی بهشت</button>
+  <button class="filter-btn" data-filter="h8">🎉 جشن تکلیف</button>
+  <button class="filter-btn" data-filter="h9">🙏 گفت‌وگو با خدا</button>
+  <button class="filter-btn" data-filter="h10">🌙 ماه مهمانی خدا</button>
+  <button class="filter-btn" data-filter="h11">🎊 عید مسلمانان</button>
+  <button class="filter-btn" data-filter="h12">📖 سخن آسمانی</button>
+  <button class="filter-btn" data-filter="h13">🦋 انتخاب پروانه</button>
+  <button class="filter-btn" data-filter="h14">👩 ام‌ابیها</button>
+  <button class="filter-btn" data-filter="h15">🚶 همسفر ناشناس</button>
+  <button class="filter-btn" data-filter="h16">🧠 داناترین مردم</button>
+  <button class="filter-btn" data-filter="h17">😴 خواب شیرین</button>
+  <button class="filter-btn" data-filter="h18">🪞 آینه‌ی سخنگو</button>
+  <button class="filter-btn" data-filter="h19">🌾 گندم از گندم بروید</button>
+  <button class="filter-btn" data-filter="h20">🌺 باغ همیشه بهار</button>
+  <button class="filter-btn" id="expandAll">🔽 باز کردن همه</button>
+  <button class="filter-btn" id="collapseAll">🔼 بستن همه</button>
+  <button class="filter-btn print-btn" id="printBtn">🖨️ چاپ (A4)</button>
+</div>
+
+<div class="search-box">
+  <span class="icon">🔍</span>
+  <input type="text" id="searchInput" placeholder="جستجو در سوالات...">
+</div>
+
+<div id="questionsArea"></div>
+
+<div class="no-result" id="noResult">😕 سوالی با این کلمه پیدا نشد!</div>
+
+<div class="footer">
+  <p>✅ موفق باشید! یادگیری همراه با بازی و شادی 🌟</p>
+  <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+</div>
+
+<script>
+  // ===== داده‌های تمام ۲۰ درس هدیه‌های آسمان =====
+  const lessonsData = [
+    {
+      key: 'h1', emoji: '👕', title: 'درس ۱: آستین‌های خالی',
+      questions: [
+        { q: 'درس «آستین‌های خالی» درباره‌ی چیست؟', a: 'درباره‌ی پیرمردی که در نانوایی به نظر می‌رسید دست ندارد، اما در واقع پالتو را روی شانه انداخته بود و دستانش سالم بود.' },
+        { q: 'راوی داستان در نانوایی چه کسانی را دید؟', a: 'پسری هم‌قد خودش، مردی قدبلند و پیرمردی با پالتوی خاکستری' },
+        { q: 'راوی فکر می‌کرد پیرمرد چه مشکلی دارد؟', a: 'فکر می‌کرد پیرمرد دست ندارد.' },
+        { q: 'پیرمرد چگونه نان خرید؟', a: 'دو دستش را از زیر پالتو بیرون آورد، با یک دست پول داد و با دست دیگر نان گرفت و از نانوا تشکر کرد.' },
+        { q: 'پیام اصلی درس «آستین‌های خالی» چیست؟', a: 'نباید درباره‌ی دیگران زود قضاوت کنیم و شکرگزار نعمت‌های خدا باشیم.' },
+        { q: 'از این درس چه یاد می‌گیریم؟', a: 'اینکه نعمت‌های بدن (دست، چشم، زبان و...) را قدر بدانیم و از آن‌ها درست استفاده کنیم.' },
+        { q: 'در فعالیت «بازی کنیم، فکر کنیم» چه کارهایی انجام می‌دهیم؟', a: 'بستن دکمه بدون شست، تشخیص جهت صدا با چشم بسته، گرفتن مداد بدون خم کردن انگشتان' },
+        { q: 'در آیه‌ی «أَلَمْ نَجْعَلْ لَهُمْ عَيْنَيْنِ» به چه نعمت‌هایی اشاره شده است؟', a: 'دو چشم، زبان و دو لب' },
+        { q: 'آیه‌ی «أَلَمْ نَجْعَلْ لَهُمْ عَيْنَيْنِ» از کدام سوره است؟', a: 'سوره‌ی بلد، آیات ۸ و ۹' },
+        { q: 'چرا باید از خدا برای نعمت‌هایش تشکر کنیم؟', a: 'چون همه‌ی نعمت‌ها از اوست و شکرگزاری باعث افزایش نعمت و خشنودی خدا می‌شود.' }
+      ]
+    },
+    {
+      key: 'h2', emoji: '🌅', title: 'درس ۲: غروب یک روز بهاری',
+      questions: [
+        { q: 'درس «غروب یک روز بهاری» درباره‌ی چیست؟', a: 'درباره‌ی زیبایی‌های طبیعت و شناخت خدا از طریق آفرینش' },
+        { q: 'در این درس به چه نعمت‌های خدا اشاره شده است؟', a: 'زیبایی‌های طبیعت مانند غروب خورشید، درختان، گل‌ها، پرندگان و...' },
+        { q: 'چگونه می‌توانیم خدا را بشناسیم؟', a: 'با دقت در آفرینش و نشانه‌های او در طبیعت' },
+        { q: 'غروب خورشید چه نشانه‌ای است؟', a: 'نشانه‌ای از قدرت و عظمت خداوند' },
+        { q: 'چه کسی این زیبایی‌ها را آفریده است؟', a: 'خداوند مهربان' },
+        { q: 'چگونه از نعمت‌های خدا استفاده کنیم؟', a: 'با شکرگزاری و استفاده‌ی درست و صحیح' },
+        { q: 'این درس چه درسی به ما می‌دهد؟', a: 'قدرشناسی از نعمت‌های خدا و دقت در آفرینش او' },
+        { q: 'در این درس چه چیزی باعث شگفتی راوی شده است؟', a: 'زیبایی غروب و آفرینش خداوند' },
+        { q: 'چرا باید در طبیعت دقت کنیم؟', a: 'چون نشانه‌های خدا در آن دیده می‌شود و باعث شناخت بیشتر او می‌شود.' },
+        { q: 'پیام اصلی درس چیست؟', a: 'شناخت خدا از طریق آفرینش و شکرگزاری نعمت‌ها' }
+      ]
+    },
+    {
+      key: 'h3', emoji: '🤲', title: 'درس ۳: همیشه با من',
+      questions: [
+        { q: 'درس «همیشه با من» درباره‌ی چیست؟', a: 'درباره‌ی اینکه خدا همیشه و در همه‌جا با ماست و از ما مراقبت می‌کند.' },
+        { q: 'خدا در چه زمان‌هایی با ماست؟', a: 'همیشه، در همه‌ی زمان‌ها و مکان‌ها' },
+        { q: 'چگونه می‌توانیم با خدا ارتباط برقرار کنیم؟', a: 'با دعا و نیایش' },
+        { q: 'دعا چیست؟', a: 'گفت‌وگو با خدا و درخواست کمک و خیر از او' },
+        { q: 'چه زمانی دعا کنیم؟', a: 'در هر زمان، به ویژه هنگام نیاز، شادی و سختی' },
+        { q: 'آیا خدا دعای ما را می‌شنود؟', a: 'بله، خدا همیشه دعای بندگانش را می‌شنود و بهترین را برای آن‌ها می‌خواهد.' },
+        { q: 'در این درس چه چیزی درباره‌ی خدا یاد می‌گیریم؟', a: 'اینکه خدا همیشه حاضر و ناظر بر اعمال ماست.' },
+        { q: 'چرا باید همیشه به یاد خدا باشیم؟', a: 'چون او خالق و پروردگار ماست و از ما مراقبت می‌کند.' },
+        { q: 'چه کارهایی باعث نزدیکی به خدا می‌شود؟', a: 'نماز، دعا، کار خوب، احترام به دیگران' },
+        { q: 'پیام اصلی درس «همیشه با من» چیست؟', a: 'خدا همیشه با ماست و باید همیشه به یاد او باشیم.' }
+      ]
+    },
+    {
+      key: 'h4', emoji: '🔥', title: 'درس ۴: در کاغ نمرود',
+      questions: [
+        { q: 'درس «در کاغ نمرود» درباره‌ی کیست؟', a: 'درباره‌ی حضرت ابراهیم (ع) و داستان آتش نمرود' },
+        { q: 'نمرود که بود؟', a: 'پادشاه ظالم زمان حضرت ابراهیم (ع) که خود را خدا می‌دانست.' },
+        { q: 'نمرود چه تصمیمی درباره‌ی حضرت ابراهیم گرفت؟', a: 'دستور داد او را در آتش بیندازند.' },
+        { q: 'چه اتفاقی برای حضرت ابراهیم در آتش افتاد؟', a: 'خداوند به آتش دستور داد سرد و بی‌آزار شود و حضرت ابراهیم سالم ماند.' },
+        { q: 'این داستان چه درسی به ما می‌دهد؟', a: 'توکل به خدا و ایستادگی در برابر ظلم' },
+        { q: 'حضرت ابراهیم چه ویژگی‌هایی داشت؟', a: 'شجاع، مؤمن، یکتاپرست و ایستاده در برابر ظلم' },
+        { q: 'آیه‌ی «یا نارُ کُونی بَرداً وَ سَلاماً» درباره‌ی چیست؟', a: 'دستور خدا به آتش برای سرد شدن و سالم ماندن حضرت ابراهیم' },
+        { q: 'چه کسی حضرت ابراهیم را از آتش نجات داد؟', a: 'خداوند' },
+        { q: 'چرا نمرود می‌خواست حضرت ابراهیم را بسوزاند؟', a: 'چون حضرت ابراهیم مردم را به یکتاپرستی دعوت می‌کرد و بت‌پرستی را رد می‌کرد.' },
+        { q: 'پیام اصلی درس چیست؟', a: 'خدا یاور بندگان مؤمن است و ظلم پایدار نمی‌ماند.' }
+      ]
+    },
+    {
+      key: 'h5', emoji: '🕯️', title: 'درس ۵: روز دهم',
+      questions: [
+        { q: 'درس «روز دهم» درباره‌ی چه واقعه‌ای است؟', a: 'درباره‌ی واقعه‌ی عاشورا و شهادت امام حسین (ع)' },
+        { q: 'واقعه‌ی عاشورا در کجا رخ داد؟', a: 'در سرزمین کربلا' },
+        { q: 'امام حسین (ع) برای چه قیام کرد؟', a: 'برای احیای دین اسلام و مبارزه با ظلم یزید' },
+        { q: 'در روز عاشورا چه اتفاقی افتاد؟', a: 'امام حسین (ع) و یارانش به شهادت رسیدند.' },
+        { q: 'یاران امام حسین (ع) چه ویژگی‌هایی داشتند؟', a: 'شجاع، باوفا و فداکار' },
+        { q: 'چرا امام حسین (ع) را «سیدالشهدا» می‌نامند؟', a: 'چون سرور شهیدان است.' },
+        { q: 'از واقعه‌ی عاشورا چه درسی می‌گیریم؟', a: 'ایستادگی در برابر ظلم، فداکاری و دفاع از حق' },
+        { q: 'چه کسی در کربلا همراه امام حسین (ع) بود؟', a: 'خانواده، یاران و فرزندانش' },
+        { q: 'چرا برای امام حسین (ع) عزاداری می‌کنیم؟', a: 'برای یادآوری فداکاری‌های او و زنده نگه داشتن فرهنگ عاشورا' },
+        { q: 'پیام اصلی درس «روز دهم» چیست؟', a: 'ظلم‌ستیزی و ایستادگی در راه حق' }
+      ]
+    },
+    {
+      key: 'h6', emoji: '🏇', title: 'درس ۶: بانوی قهرمان',
+      questions: [
+        { q: '«بانوی قهرمان» درباره‌ی چه کسی است؟', a: 'درباره‌ی حضرت زینب (س)' },
+        { q: 'حضرت زینب (س) چه نسبتی با امام حسین (ع) داشتند؟', a: 'خواهر امام حسین (ع) و دختر حضرت علی (ع) و حضرت فاطمه (س)' },
+        { q: 'حضرت زینب (س) در واقعه‌ی کربلا چه نقشی داشتند؟', a: 'پرستاری از کودکان و بیماران، همراهی امام حسین (ع) و رساندن پیام عاشورا' },
+        { q: 'چرا حضرت زینب (س) را «بانوی قهرمان» می‌نامند؟', a: 'به دلیل صبر، شجاعت و ایستادگی در برابر ظلم' },
+        { q: 'حضرت زینب (س) پس از عاشورا چه کردند؟', a: 'با خطبه‌های خود پیام عاشورا را به مردم رساندند.' },
+        { q: 'حضرت زینب (س) در کجا خطبه خواندند؟', a: 'در کوفه و شام' },
+        { q: 'چه ویژگی‌هایی از حضرت زینب (س) می‌آموزیم؟', a: 'صبر، شجاعت، فداکاری و ایستادگی' },
+        { q: 'حضرت زینب (س) چه لقبی دارند؟', a: 'عقیله‌ی بنی‌هاشم' },
+        { q: 'از زندگی حضرت زینب (س) چه درسی می‌گیریم؟', a: 'صبر در برابر سختی‌ها و دفاع از حق' },
+        { q: 'پیام اصلی درس چیست؟', a: 'الگوگیری از صبر و شجاعت حضرت زینب (س)' }
+      ]
+    },
+    {
+      key: 'h7', emoji: '🌸', title: 'درس ۷: بوی بهشت',
+      questions: [
+        { q: 'درس «بوی بهشت» درباره‌ی چیست؟', a: 'درباره‌ی حضرت فاطمه (س) و مقام والای ایشان' },
+        { q: 'حضرت فاطمه (س) دختر چه کسی هستند؟', a: 'دختر پیامبر اکرم (ص)' },
+        { q: 'حضرت فاطمه (س) همسر چه کسی هستند؟', a: 'حضرت علی (ع)' },
+        { q: 'چرا پیامبر (ص) حضرت فاطمه (س) را «پاره‌ی تن» خود می‌دانستند؟', a: 'به دلیل محبت و علاقه‌ی فراوان به ایشان' },
+        { q: 'حضرت فاطمه (س) چه ویژگی‌هایی داشتند؟', a: 'مهربان، باایمان، صبور، فداکار و عبادت‌کننده' },
+        { q: 'بوی بهشت در این درس به چه چیزی اشاره دارد؟', a: 'به بوی خوش حضرت فاطمه (س) و مقام والای ایشان' },
+        { q: 'حضرت فاطمه (س) چه القابی دارند؟', a: 'زهرا، صدیقه، طاهره، بتول، مرضیه' },
+        { q: 'از حضرت فاطمه (س) چه درسی می‌گیریم؟', a: 'مهربانی، عبادت، صبر و فداکاری' },
+        { q: 'چرا حضرت فاطمه (س) الگوی خوبی برای ما هستند؟', a: 'چون در همه‌ی زمینه‌ها بهترین الگو برای زنان و مردان هستند.' },
+        { q: 'پیام اصلی درس چیست؟', a: 'شناخت مقام حضرت فاطمه (س) و الگوگیری از ایشان' }
+      ]
+    },
+    {
+      key: 'h8', emoji: '🎉', title: 'درس ۸: جشن تکلیف',
+      questions: [
+        { q: 'جشن تکلیف چیست؟', a: 'جشنی که به مناسبت رسیدن به سن تکلیف برای دختران و پسران برگزار می‌شود.' },
+        { q: 'سن تکلیف برای دختران چه زمانی است؟', a: 'پایان ۹ سال قمری' },
+        { q: 'سن تکلیف برای پسران چه زمانی است؟', a: 'پایان ۱۵ سال قمری' },
+        { q: 'تکلیف به چه معناست؟', a: 'وظایفی که خدا بر عهده‌ی انسان گذاشته است، مانند نماز و روزه' },
+        { q: 'اولین تکلیف مهم در سن تکلیف چیست؟', a: 'خواندن نماز' },
+        { q: 'در جشن تکلیف چه کارهایی انجام می‌شود؟', a: 'جشن و شادی، خواندن نماز، هدیه دادن و دعا برای توفیق' },
+        { q: 'چرا جشن تکلیف مهم است؟', a: 'چون نشان‌دهنده‌ی رسیدن به بلوغ دینی و شروع تکالیف الهی است.' },
+        { q: 'چه کسی باید در سن تکلیف نماز بخواند؟', a: 'همه‌ی دختران و پسرانی که به سن تکلیف رسیده‌اند.' },
+        { q: 'نماز چه فایده‌هایی دارد؟', a: 'نزدیکی به خدا، آرامش، دوری از گناه و تربیت نفس' },
+        { q: 'پیام اصلی درس «جشن تکلیف» چیست؟', a: 'اهمیت رسیدن به سن تکلیف و انجام وظایف دینی' }
+      ]
+    },
+    {
+      key: 'h9', emoji: '🙏', title: 'درس ۹: گفت‌وگو با خدا',
+      questions: [
+        { q: 'درس «گفت‌وگو با خدا» درباره‌ی چیست؟', a: 'درباره‌ی دعا و نیایش با خدا' },
+        { q: 'دعا چیست؟', a: 'گفت‌وگو با خدا و درخواست خیر و کمک از او' },
+        { q: 'چه زمانی باید دعا کنیم؟', a: 'همیشه، به ویژه در سختی‌ها و نیازها' },
+        { q: 'دعا چه فایده‌هایی دارد؟', a: 'آرامش قلبی، نزدیکی به خدا، برآورده شدن حاجات' },
+        { q: 'آیا خدا همیشه دعای ما را مستجاب می‌کند؟', a: 'خدا بهترین را برای ما می‌خواهد و ممکن است دعا را به شکل دیگری اجابت کند.' },
+        { q: 'با چه کلماتی می‌توانیم دعا کنیم؟', a: 'با هر زبانی، به فارسی یا عربی، با قلب پاک' },
+        { q: 'دعا کردن چه تأثیری بر روح ما دارد؟', a: 'باعث آرامش، امید و تقویت ایمان می‌شود.' },
+        { q: 'چه دعاهایی از ائمه به ما رسیده است؟', a: 'دعای کمیل، دعای توسل، دعای فرج و...' },
+        { q: 'از این درس چه یاد می‌گیریم؟', a: 'ارتباط با خدا از طریق دعا و نیایش' },
+        { q: 'پیام اصلی درس «گفت‌وگو با خدا» چیست؟', a: 'همیشه با خدا در ارتباط باشیم و دعا کنیم.' }
+      ]
+    },
+    {
+      key: 'h10', emoji: '🌙', title: 'درس ۱۰: ماه مهمانی خدا',
+      questions: [
+        { q: '«ماه مهمانی خدا» به چه ماهی اشاره دارد؟', a: 'ماه مبارک رمضان' },
+        { q: 'در ماه رمضان چه کاری واجب است؟', a: 'روزه گرفتن' },
+        { q: 'روزه یعنی چه؟', a: 'خودداری از خوردن و آشامیدن از اذان صبح تا اذان مغرب به دستور خدا' },
+        { q: 'روزه چه فایده‌هایی دارد؟', a: 'تقویت تقوا، همدردی با فقیران، سلامتی بدن و نزدیکی به خدا' },
+        { q: 'چرا ماه رمضان را «ماه مهمانی خدا» می‌نامند؟', a: 'چون در این ماه، خدا بندگانش را به مهمانی و عبادت دعوت می‌کند.' },
+        { q: 'در ماه رمضان چه کارهای خوبی انجام می‌دهیم؟', a: 'روزه، نماز، خواندن قرآن، کمک به فقیران، افطاری دادن' },
+        { q: 'چه کسانی از روزه معاف هستند؟', a: 'بیماران، مسافران، کودکان و سالخوردگان' },
+        { q: 'شب قدر در چه ماهی است؟', a: 'در ماه رمضان' },
+        { q: 'عید فطر چه زمانی است؟', a: 'اول ماه شوال، پس از پایان ماه رمضان' },
+        { q: 'پیام اصلی درس «ماه مهمانی خدا» چیست؟', a: 'اهمیت ماه رمضان و روزه‌داری' }
+      ]
+    },
+    {
+      key: 'h11', emoji: '🎊', title: 'درس ۱۱: عید مسلمانان',
+      questions: [
+        { q: '«عید مسلمانان» به چه عیدی اشاره دارد؟', a: 'عید فطر و عید قربان' },
+        { q: 'عید فطر چه زمانی است؟', a: 'اول ماه شوال، پس از پایان ماه رمضان' },
+        { q: 'عید قربان چه زمانی است؟', a: 'دهم ماه ذی‌الحجه' },
+        { q: 'در عید فطر چه کارهایی انجام می‌دهیم؟', a: 'نماز عید، پرداخت زکات فطره، دید و بازدید، شادی' },
+        { q: 'عید قربان یادآور چه واقعه‌ای است؟', a: 'یادآور فداکاری حضرت ابراهیم (ع) و حضرت اسماعیل (ع)' },
+        { q: 'در عید قربان چه کاری انجام می‌دهیم؟', a: 'قربانی کردن و تقسیم گوشت بین نیازمندان' },
+        { q: 'چرا عیدها برای مسلمانان مهم هستند؟', a: 'چون فرصتی برای شادی، عبادت، دید و بازدید و کمک به نیازمندان است.' },
+        { q: 'در عیدها چه کارهایی انجام دهیم؟', a: 'نماز عید، صله‌ی رحم، کمک به فقیران، شادی و شکرگزاری' },
+        { q: 'عید فطر چند روز است؟', a: 'یک روز' },
+        { q: 'پیام اصلی درس «عید مسلمانان» چیست؟', a: 'شناخت اعیاد اسلامی و آداب آن‌ها' }
+      ]
+    },
+    {
+      key: 'h12', emoji: '📖', title: 'درس ۱۲: سخن آسمانی',
+      questions: [
+        { q: '«سخن آسمانی» به چه چیزی اشاره دارد؟', a: 'قرآن کریم' },
+        { q: 'قرآن کریم چیست؟', a: 'کتاب آسمانی مسلمانان که از طرف خدا بر پیامبر (ص) نازل شده است.' },
+        { q: 'قرآن بر چه کسی نازل شد؟', a: 'حضرت محمد (ص)' },
+        { q: 'قرآن چند سوره دارد؟', a: '۱۱۴ سوره' },
+        { q: 'قرآن چند جزء دارد؟', a: '۳۰ جزء' },
+        { q: 'اولین سوره‌ی قرآن چه نام دارد؟', a: 'سوره‌ی حمد (فاتحه)' },
+        { q: 'بلندترین سوره‌ی قرآن چه نام دارد؟', a: 'سوره‌ی بقره' },
+        { q: 'کوتاه‌ترین سوره‌ی قرآن چه نام دارد؟', a: 'سوره‌ی کوثر' },
+        { q: 'چرا قرآن را «سخن آسمانی» می‌نامند؟', a: 'چون کلام خداست و از آسمان نازل شده است.' },
+        { q: 'از قرآن چه یاد می‌گیریم؟', a: 'دستورات دینی، اخلاق نیکو، داستان پیامبران و راه زندگی' },
+        { q: 'پیام اصلی درس «سخن آسمانی» چیست؟', a: 'آشنایی با قرآن و اهمیت خواندن و عمل به آن' }
+      ]
+    },
+    {
+      key: 'h13', emoji: '🦋', title: 'درس ۱۳: انتخاب پروانه',
+      questions: [
+        { q: 'درس «انتخاب پروانه» درباره‌ی چیست؟', a: 'درباره‌ی انتخاب راه درست و پیروی از پیامبران و امامان' },
+        { q: 'در این درس پروانه نماد چیست؟', a: 'نماد انتخاب راه درست و زیبای بندگی خدا' },
+        { q: 'چرا باید راه پیامبران و امامان را انتخاب کنیم؟', a: 'چون آن‌ها بهترین راه را برای سعادت ما نشان داده‌اند.' },
+        { q: 'چه کسانی بهترین الگو برای ما هستند؟', a: 'پیامبر (ص) و امامان معصوم (ع)' },
+        { q: 'راه درست زندگی کردن یعنی چه؟', a: 'پیروی از دستورات خدا و پیامبران و انجام کارهای نیک' },
+        { q: 'چه چیزی به ما کمک می‌کند راه درست را انتخاب کنیم؟', a: 'ایمان، تقوا، تفکر و مشورت با بزرگ‌ترها' },
+        { q: 'انتخاب راه درست چه تأثیری در زندگی ما دارد؟', a: 'باعث خوشبختی، آرامش و رضایت خدا می‌شود.' },
+        { q: 'چه کسانی ما را در انتخاب راه درست یاری می‌کنند؟', a: 'خدا، پیامبران، امامان، والدین و معلمان' },
+        { q: 'از این درس چه یاد می‌گیریم؟', a: 'انتخاب راه درست و پیروی از اهل بیت (ع)' },
+        { q: 'پیام اصلی درس چیست؟', a: 'انتخاب آگاهانه‌ی راه حق و درست' }
+      ]
+    },
+    {
+      key: 'h14', emoji: '👩', title: 'درس ۱۴: ام‌ابیها',
+      questions: [
+        { q: '«ام‌ابیها» لقب چه کسی است؟', a: 'حضرت فاطمه (س)' },
+        { q: '«ام‌ابیها» به چه معناست؟', a: 'مادر پدرش (مادر پیامبر)' },
+        { q: 'چرا حضرت فاطمه (س) را «ام‌ابیها» می‌نامند؟', a: 'چون پیامبر (ص) ایشان را بسیار دوست داشت و او را مادر خود می‌خواند.' },
+        { q: 'حضرت فاطمه (س) چه ویژگی‌هایی داشتند؟', a: 'مهربان، فداکار، صبور، عبادت‌کننده و باایمان' },
+        { q: 'حضرت فاطمه (س) چگونه از پیامبر (ص) مراقبت می‌کردند؟', a: 'با محبت، احترام و دلسوزی' },
+        { q: 'در این درس چه چیزی درباره‌ی حضرت فاطمه (س) می‌آموزیم؟', a: 'محبت و دلسوزی ایشان به پیامبر (ص)' },
+        { q: 'حضرت فاطمه (س) چه جایگاهی نزد خدا دارند؟', a: 'یکی از چهارده معصوم و بانوی دو عالم' },
+        { q: 'از حضرت فاطمه (س) چه درسی می‌گیریم؟', a: 'مهربانی، احترام به والدین و فداکاری' },
+        { q: 'چرا باید به والدین خود احترام بگذاریم؟', a: 'چون آن‌ها برای ما زحمت زیادی کشیده‌اند و خدا به احترام آن‌ها دستور داده است.' },
+        { q: 'پیام اصلی درس «ام‌ابیها» چیست؟', a: 'شناخت مقام حضرت فاطمه (س) و احترام به والدین' }
+      ]
+    },
+    {
+      key: 'h15', emoji: '🚶', title: 'درس ۱۵: همسفر ناشناس',
+      questions: [
+        { q: 'درس «همسفر ناشناس» درباره‌ی چیست؟', a: 'درباره‌ی حضرت علی (ع) و کمک به دیگران' },
+        { q: 'در این درس حضرت علی (ع) چه کاری انجام دادند؟', a: 'به صورت ناشناس به نیازمندان کمک می‌کردند.' },
+        { q: 'چرا حضرت علی (ع) ناشناس کمک می‌کردند؟', a: 'برای رضای خدا و دوری از ریا و خودنمایی' },
+        { q: 'حضرت علی (ع) چه ویژگی‌هایی داشتند؟', a: 'مهربان، فداکار، شجاع، عادل و کمک‌کننده به فقیران' },
+        { q: 'از این درس چه درسی می‌گیریم؟', a: 'کمک به دیگران بدون خودنمایی و برای رضای خدا' },
+        { q: 'حضرت علی (ع) چه لقبی دارند؟', a: 'امیرالمؤمنین، امام اول شیعیان' },
+        { q: 'کمک به دیگران چه فایده‌ای دارد؟', a: 'باعث شادی، نزدیکی به خدا و آبادانی جامعه می‌شود.' },
+        { q: 'چگونه می‌توانیم به دیگران کمک کنیم؟', a: 'با بخشیدن، همدلی، کمک در کارها و صدقه دادن' },
+        { q: 'چرا کمک کردن باید برای رضای خدا باشد؟', a: 'چون ارزش کار به نیت پاک است و ریا آن را از بین می‌برد.' },
+        { q: 'پیام اصلی درس «همسفر ناشناس» چیست؟', a: 'کمک به دیگران برای رضای خدا' }
+      ]
+    },
+    {
+      key: 'h16', emoji: '🧠', title: 'درس ۱۶: داناترین مردم',
+      questions: [
+        { q: '«داناترین مردم» درباره‌ی چه کسی است؟', a: 'درباره‌ی امام باقر (ع)' },
+        { q: 'امام باقر (ع) چندمین امام شیعیان هستند؟', a: 'امام پنجم' },
+        { q: 'چرا امام باقر (ع) را «داناترین مردم» می‌نامند؟', a: 'به دلیل دانش فراوان و تلاش در گسترش علم و معارف اسلامی' },
+        { q: 'امام باقر (ع) چه کار مهمی انجام دادند؟', a: 'مکتب علمی و حدیثی اهل بیت را گسترش دادند و شاگردان زیادی تربیت کردند.' },
+        { q: 'امام باقر (ع) چه لقبی دارند؟', a: 'باقرالعلوم (شکافنده‌ی علم)' },
+        { q: 'از امام باقر (ع) چه یاد می‌گیریم؟', a: 'اهمیت علم‌آموزی، تلاش و کسب دانش' },
+        { q: 'چرا علم و دانش در اسلام مهم است؟', a: 'چون باعث رشد انسان، شناخت خدا و خدمت به جامعه می‌شود.' },
+        { q: 'چگونه می‌توانیم دانش خود را افزایش دهیم؟', a: 'با مطالعه، پرسیدن، تلاش و کوشش' },
+        { q: 'امام باقر (ع) چه توصیه‌ای به شیعیان داشتند؟', a: 'به کسب علم و عمل به آن توصیه می‌کردند.' },
+        { q: 'پیام اصلی درس «داناترین مردم» چیست؟', a: 'اهمیت علم‌آموزی و الگوگیری از امام باقر (ع)' }
+      ]
+    },
+    {
+      key: 'h17', emoji: '😴', title: 'درس ۱۷: خواب شیرین',
+      questions: [
+        { q: 'درس «خواب شیرین» درباره‌ی چیست؟', a: 'درباره‌ی اهمیت خواب و استراحت و آداب آن' },
+        { q: 'چرا خواب برای بدن مفید است؟', a: 'باعث استراحت بدن، تجدید قوا و سلامتی می‌شود.' },
+        { q: 'چه آدابی برای خواب وجود دارد؟', a: 'وضو گرفتن، خواندن دعا، رعایت نظافت، خوابیدن به موقع' },
+        { q: 'چه دعایی هنگام خواب می‌خوانیم؟', a: 'دعای «بِسْمِ اللَّهِ...» و یاد خدا' },
+        { q: 'خواب چه نقشی در یادگیری دارد؟', a: 'باعث تثبیت مطالب در ذهن و آمادگی برای یادگیری می‌شود.' },
+        { q: 'چه زمان‌هایی برای خواب مناسب است؟', a: 'شب‌ها زود بخوابیم و صبح‌ها زود بیدار شویم.' },
+        { q: 'قبل از خواب چه کارهایی انجام دهیم؟', a: 'مسواک زدن، وضو گرفتن، خواندن دعا، آرامش' },
+        { q: 'خواب کافی چند ساعت است؟', a: 'برای کودکان حدود ۸ تا ۱۰ ساعت' },
+        { q: 'چرا باید به موقع بخوابیم؟', a: 'برای سلامتی بدن و داشتن انرژی در روز بعد' },
+        { q: 'پیام اصلی درس «خواب شیرین» چیست؟', a: 'رعایت آداب خواب و اهمیت استراحت' }
+      ]
+    },
+    {
+      key: 'h18', emoji: '🪞', title: 'درس ۱۸: آینه‌ی سخنگو',
+      questions: [
+        { q: 'درس «آینه‌ی سخنگو» درباره‌ی چیست؟', a: 'درباره‌ی راستگویی و صداقت' },
+        { q: 'آینه چه ویژگی‌ای دارد؟', a: 'واقعیت را همان‌طور که هست نشان می‌دهد و دروغ نمی‌گوید.' },
+        { q: 'چرا آینه را «سخنگو» می‌نامند؟', a: 'چون با نشان دادن واقعیت، گویی با ما حرف می‌زند.' },
+        { q: 'راستگویی چه فایده‌ای دارد؟', a: 'اعتماد دیگران، آرامش قلبی و نزدیکی به خدا' },
+        { q: 'دروغ چه ضررهایی دارد؟', a: 'از بین رفتن اعتماد، ناراحتی و دوری از خدا' },
+        { q: 'چه کسی همیشه راست می‌گوید؟', a: 'پیامبران و امامان معصوم (ع)' },
+        { q: 'از این درس چه یاد می‌گیریم؟', a: 'راستگویی و صداقت در همه‌ی کارها' },
+        { q: 'چگونه می‌توانیم راستگو باشیم؟', a: 'با گفتن حقیقت، پرهیز از دروغ و فکر کردن قبل از حرف زدن' },
+        { q: 'راستگویی چه تأثیری در جامعه دارد؟', a: 'اعتماد، همدلی و پیشرفت جامعه' },
+        { q: 'پیام اصلی درس «آینه‌ی سخنگو» چیست؟', a: 'راستگویی و صداقت در زندگی' }
+      ]
+    },
+    {
+      key: 'h19', emoji: '🌾', title: 'درس ۱۹: گندم از گندم بروید',
+      questions: [
+        { q: 'درس «گندم از گندم بروید» درباره‌ی چیست؟', a: 'درباره‌ی نتیجه‌ی کارها و اهمیت تلاش و کوشش' },
+        { q: '«گندم از گندم بروید» یعنی چه؟', a: 'یعنی هر کاری که انجام دهیم، نتیجه‌ی همان را می‌بینیم.' },
+        { q: 'اگر خوبی بکاریم چه برداشت می‌کنیم؟', a: 'خوبی' },
+        { q: 'اگر بدی بکاریم چه برداشت می‌کنیم؟', a: 'بدی' },
+        { q: 'این درس چه ارتباطی با کشاورزی دارد؟', a: 'کشاورز با تلاش و کاشتن گندم، گندم برداشت می‌کند.' },
+        { q: 'از این درس چه درسی می‌گیریم؟', a: 'انجام کارهای نیک و پرهیز از کارهای بد' },
+        { q: 'تلاش و کوشش چه نقشی در زندگی دارد؟', a: 'باعث موفقیت، پیشرفت و رسیدن به هدف می‌شود.' },
+        { q: 'چه کارهایی باعث برداشت خوب در زندگی می‌شود؟', a: 'کار نیک، راستگویی، مهربانی و تلاش' },
+        { q: 'چه کارهایی باعث برداشت بد می‌شود؟', a: 'دروغ، ظلم، تنبلی و کارهای زشت' },
+        { q: 'پیام اصلی درس «گندم از گندم بروید» چیست؟', a: 'نتیجه‌ی کارها به خود انسان برمی‌گردد.' }
+      ]
+    },
+    {
+      key: 'h20', emoji: '🌺', title: 'درس ۲۰: باغ همیشه بهار',
+      questions: [
+        { q: 'درس «باغ همیشه بهار» درباره‌ی چیست؟', a: 'درباره‌ی بهشت و نعمت‌های آن' },
+        { q: 'بهشت چه ویژگی‌هایی دارد؟', a: 'باغی زیبا و همیشگی با نعمت‌های فراوان، آرامش و شادی' },
+        { q: 'چه کسانی به بهشت می‌روند؟', a: 'مؤمنان، نیکوکاران، راستگویان و کسانی که کار نیک انجام می‌دهند.' },
+        { q: 'بهشت برای چه کسانی آماده شده است؟', a: 'برای بندگان خوب و مطیع خدا' },
+        { q: 'در بهشت چه نعمت‌هایی وجود دارد؟', a: 'باغ‌های زیبا، رودخانه‌ها، میوه‌ها، آرامش و خوشحالی' },
+        { q: 'چگونه می‌توانیم به بهشت برسیم؟', a: 'با ایمان به خدا، انجام کارهای نیک و پرهیز از گناه' },
+        { q: 'بهشت چه تفاوتی با دنیا دارد؟', a: 'بهشت همیشگی است و در آن هیچ غم و سختی وجود ندارد.' },
+        { q: 'از این درس چه یاد می‌گیریم؟', a: 'تلاش برای رسیدن به بهشت با انجام کارهای نیک' },
+        { q: 'بهشت را با چه چیزی در دنیا مقایسه می‌کنند؟', a: 'با باغ زیبا و همیشه بهار' },
+        { q: 'پیام اصلی درس «باغ همیشه بهار» چیست؟', a: 'آشنایی با بهشت و تلاش برای رسیدن به آن' }
+      ]
+    }
+  ];
+
+  // ===== رندر سوالات =====
+  function renderAll() {
+    const area = document.getElementById('questionsArea');
+    area.innerHTML = '';
+
+    lessonsData.forEach((lesson) => {
+      const section = document.createElement('div');
+      section.className = 'lesson-section';
+      section.dataset.lesson = lesson.key;
+
+      const title = document.createElement('div');
+      title.className = 'lesson-title ' + lesson.key;
+      title.innerHTML = `<span class="emoji">${lesson.emoji}</span> ${lesson.title}`;
+      section.appendChild(title);
+
+      const container = document.createElement('div');
+      container.className = 'questions-container';
+
+      lesson.questions.forEach((item, qi) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.dataset.lesson = lesson.key;
+        card.dataset.searchText = (item.q + ' ' + item.a).toLowerCase().replace(/<[^>]+>/g, '');
+
+        card.innerHTML = `
+          <div class="question-header">
+            <div class="question-number">${qi + 1}</div>
+            <div class="question-text">${item.q}</div>
+            <div class="toggle-icon">▼</div>
+          </div>
+          <div class="answer">
+            <div class="answer-inner">
+              <span class="check">✅</span>
+              <p>${item.a}</p>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.question-header').addEventListener('click', () => {
+          card.classList.toggle('open');
+        });
+
+        container.appendChild(card);
+      });
+
+      section.appendChild(container);
+      area.appendChild(section);
+    });
+  }
+
+  renderAll();
+
+  // ===== فیلتر =====
+  const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      document.querySelectorAll('.lesson-section').forEach(sec => {
+        sec.style.display = (filter === 'all' || sec.dataset.lesson === filter) ? 'block' : 'none';
+      });
+      applySearch();
+    });
+  });
+
+  // ===== جستجو =====
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', applySearch);
+
+  function applySearch() {
+    const term = searchInput.value.trim().toLowerCase();
+    let anyVisible = false;
+    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+
+    document.querySelectorAll('.lesson-section').forEach(sec => {
+      const cards = sec.querySelectorAll('.question-card');
+      let sectionHasVisible = false;
+
+      cards.forEach(card => {
+        const text = card.dataset.searchText;
+        if (term === '' || text.includes(term)) {
+          card.style.display = 'block';
+          sectionHasVisible = true;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (activeFilter === 'all' || sec.dataset.lesson === activeFilter) {
+        sec.style.display = sectionHasVisible ? 'block' : 'none';
+      } else {
+        sec.style.display = 'none';
+      }
+
+      if (sectionHasVisible) anyVisible = true;
+    });
+
+    document.getElementById('noResult').style.display = anyVisible ? 'none' : 'block';
+  }
+
+  // ===== باز/بستن همه =====
+  document.getElementById('expandAll').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.add('open'));
+  });
+  document.getElementById('collapseAll').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.remove('open'));
+  });
+
+  // ===== چاپ =====
+  document.getElementById('printBtn').addEventListener('click', () => {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.add('open'));
+    setTimeout(() => {
+      window.print();
+    }, 400);
+  });
+
+  // ===== باز کردن اولین سوال هر درس =====
+  document.querySelectorAll('.lesson-section').forEach(sec => {
+    const first = sec.querySelector('.question-card');
+    if (first) first.classList.add('open');
+  });
+
+</script>
+
+</body>
+</html>

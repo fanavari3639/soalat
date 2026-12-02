@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 سوالات تعاملی سوم دبستان</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fdf6e3 0%, #e8f5e9 50%, #e3f2fd 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ===== پس‌زمینه تزئینی ===== */
+  body::before {
+    content: '🌻';
+    position: fixed;
+    font-size: 200px;
+    opacity: 0.06;
+    top: -50px;
+    left: -50px;
+    transform: rotate(-15deg);
+    z-index: 0;
+    pointer-events: none;
+  }
+  body::after {
+    content: '📖';
+    position: fixed;
+    font-size: 200px;
+    opacity: 0.06;
+    bottom: -50px;
+    right: -50px;
+    transform: rotate(15deg);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ===== هدر ===== */
+  .header {
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a3c, #ffcf4d, #ffe66d);
+    border-radius: 35px;
+    padding: 35px 25px;
+    margin-bottom: 35px;
+    box-shadow: 0 12px 35px rgba(255, 154, 60, 0.35);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    width: 100%;
+    max-width: 900px;
+  }
+  .header::before {
+    content: '🌻';
+    position: absolute;
+    font-size: 130px;
+    opacity: 0.18;
+    top: -25px;
+    left: -25px;
+    transform: rotate(-15deg);
+  }
+  .header::after {
+    content: '🌻';
+    position: absolute;
+    font-size: 130px;
+    opacity: 0.18;
+    bottom: -35px;
+    right: -25px;
+    transform: rotate(15deg);
+  }
+  .header h1 {
+    font-size: 2.2rem;
+    color: #5d4037;
+    margin-bottom: 10px;
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.6);
+  }
+  .header p {
+    font-size: 1.1rem;
+    color: #6d4c41;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  .header .teacher-badge {
+    display: inline-block;
+    background: #fff;
+    border-radius: 25px;
+    padding: 8px 22px;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #e65100;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== عنوان بخش ===== */
+  .section-title {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #33691e;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+  }
+  .section-title::before,
+  .section-title::after {
+    content: '✨';
+    margin: 0 10px;
+  }
+
+  /* ===== گرید کارت‌ها ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== کارت درس ===== */
+  .lesson-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 28px;
+    background: #fff;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    border: 4px solid transparent;
+    cursor: pointer;
+  }
+
+  .lesson-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    border-radius: 28px 28px 0 0;
+  }
+
+  .lesson-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+  }
+
+  .lesson-card:active {
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  .lesson-card .card-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+    display: inline-block;
+  }
+
+  .lesson-card:hover .card-icon {
+    transform: scale(1.15) rotate(-5deg);
+  }
+
+  .lesson-card .card-title {
+    font-size: 1.35rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .lesson-card .card-subtitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0.7;
+  }
+
+  .lesson-card .card-arrow {
+    margin-top: 15px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    transition: transform 0.3s ease;
+  }
+
+  .lesson-card:hover .card-arrow {
+    transform: translateX(-8px);
+  }
+
+  /* رنگ‌بندی هر کارت */
+  .card-oloom {
+    border-color: #a5d6a7;
+  }
+  .card-oloom::before {
+    background: linear-gradient(90deg, #66bb6a, #43a047);
+  }
+  .card-oloom .card-icon { color: #43a047; }
+  .card-oloom .card-title { color: #2e7d32; }
+  .card-oloom .card-subtitle { color: #66bb6a; }
+  .card-oloom .card-arrow { color: #43a047; }
+  .card-oloom:hover {
+    border-color: #43a047;
+    background: linear-gradient(135deg, #ffffff, #f1f8e9);
+  }
+
+  .card-hedeh {
+    border-color: #80cbc4;
+  }
+  .card-hedeh::before {
+    background: linear-gradient(90deg, #26a69a, #00897b);
+  }
+  .card-hedeh .card-icon { color: #00897b; }
+  .card-hedeh .card-title { color: #00695c; }
+  .card-hedeh .card-subtitle { color: #26a69a; }
+  .card-hedeh .card-arrow { color: #00897b; }
+  .card-hedeh:hover {
+    border-color: #00897b;
+    background: linear-gradient(135deg, #ffffff, #e0f2f1);
+  }
+
+  .card-motaalat {
+    border-color: #ffcc80;
+  }
+  .card-motaalat::before {
+    background: linear-gradient(90deg, #ffa726, #fb8c00);
+  }
+  .card-motaalat .card-icon { color: #fb8c00; }
+  .card-motaalat .card-title { color: #e65100; }
+  .card-motaalat .card-subtitle { color: #ffa726; }
+  .card-motaalat .card-arrow { color: #fb8c00; }
+  .card-motaalat:hover {
+    border-color: #fb8c00;
+    background: linear-gradient(135deg, #ffffff, #fff3e0);
+  }
+
+  .card-farsi {
+    border-color: #ce93d8;
+  }
+  .card-farsi::before {
+    background: linear-gradient(90deg, #ab47bc, #8e24aa);
+  }
+  .card-farsi .card-icon { color: #8e24aa; }
+  .card-farsi .card-title { color: #6a1b9a; }
+  .card-farsi .card-subtitle { color: #ab47bc; }
+  .card-farsi .card-arrow { color: #8e24aa; }
+  .card-farsi:hover {
+    border-color: #8e24aa;
+    background: linear-gradient(135deg, #ffffff, #f3e5f5);
+  }
+
+  /* ===== فوتر ===== */
+  .footer {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 900px;
+  }
+  .footer p {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #e65100;
+    margin-bottom: 8px;
+  }
+  .footer .stars {
+    font-size: 1.6rem;
+    letter-spacing: 6px;
+  }
+
+  /* ===== ریسپانسیو ===== */
+  @media (max-width: 768px) {
+    .header h1 { font-size: 1.6rem; }
+    .header p { font-size: 0.9rem; }
+    .header .teacher-badge { font-size: 0.75rem; padding: 6px 16px; }
+    .section-title { font-size: 1.1rem; }
+    .cards-grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+    .lesson-card { padding: 28px 15px; }
+    .lesson-card .card-icon { font-size: 3rem; }
+    .lesson-card .card-title { font-size: 1.15rem; }
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 12px; }
+    .header { padding: 25px 18px; border-radius: 25px; }
+    .header h1 { font-size: 1.35rem; }
+    .header p { font-size: 0.8rem; }
+    .header .teacher-badge { font-size: 0.7rem; padding: 5px 14px; }
+    .cards-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+    .lesson-card {
+      padding: 22px 15px;
+      flex-direction: row;
+      justify-content: flex-start;
+      text-align: right;
+      gap: 15px;
+    }
+    .lesson-card .card-icon { font-size: 2.5rem; margin-bottom: 0; }
+    .lesson-card .card-title { font-size: 1.1rem; margin-bottom: 3px; }
+    .lesson-card .card-subtitle { font-size: 0.75rem; }
+    .lesson-card .card-arrow {
+      margin-top: 0;
+      margin-right: auto;
+      font-size: 1.1rem;
+    }
+    .section-title { font-size: 1rem; }
+    .section-title::before,
+    .section-title::after { margin: 0 5px; }
+  }
+
+  /* ===== انیمیشن ورود ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .lesson-card {
+    animation: fadeInUp 0.6s ease backwards;
+  }
+  .lesson-card:nth-child(1) { animation-delay: 0.1s; }
+  .lesson-card:nth-child(2) { animation-delay: 0.2s; }
+  .lesson-card:nth-child(3) { animation-delay: 0.3s; }
+  .lesson-card:nth-child(4) { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+  <!-- هدر -->
+  <div class="header">
+    <h1>📚 سوالات تعاملی سوم دبستان 🌟</h1>
+    <p>یک منوی کامل از درس‌های سوم ابتدایی – با کلیک روی هر کارت، وارد درس شوید!</p>
+    <div class="teacher-badge">👩‍🏫 تهیه‌کننده: محدثه موسوی – کلاس سوم ۱ – دبستان پروین اعتصامی – ناحیه ۱ اهواز</div>
+  </div>
+
+  <!-- عنوان بخش -->
+  <div class="section-title">درس‌های خود را انتخاب کنید</div>
+
+  <!-- گرید کارت‌ها -->
+  <div class="cards-grid">
+
+    <!-- کارت علوم -->
+    <a href="oloom.html" class="lesson-card card-oloom">
+      <span class="card-icon">🔬</span>
+      <div class="card-title">علوم تجربی</div>
+      <div class="card-subtitle">۱۳ درس – تمام فصل‌ها</div>
+      <span class="card-arrow">←</span>
+    </a>
+
+    <!-- کارت هدیه آسمانی -->
+    <a href="hedeh.html" class="lesson-card card-hedeh">
+      <span class="card-icon">🕌</span>
+      <div class="card-title">هدیه‌های آسمان</div>
+      <div class="card-subtitle">۲۰ درس – تعلیم و تربیت اسلامی</div>
+      <span class="card-arrow">←</span>
+    </a>
+
+    <!-- کارت مطالعات اجتماعی -->
+    <a href="motaalat.html" class="lesson-card card-motaalat">
+      <span class="card-icon">🌍</span>
+      <div class="card-title">مطالعات اجتماعی</div>
+      <div class="card-subtitle">۷ فصل – ۲۳ درس</div>
+      <span class="card-arrow">←</span>
+    </a>
+
+    <!-- کارت فارسی و نگارش -->
+    <a href="farsi.html" class="lesson-card card-farsi">
+      <span class="card-icon">📖</span>
+      <div class="card-title">فارسی و نگارش</div>
+      <div class="card-subtitle">۷ فصل – تمام درس‌ها</div>
+      <span class="card-arrow">←</span>
+    </a>
+
+  </div>
+
+  <!-- فوتر -->
+  <div class="footer">
+    <p>✅ موفق باشید! یادگیری همراه با بازی و شادی 🌟</p>
+    <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+  </div>
+
+</body>
+</html>
